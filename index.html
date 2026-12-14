@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move the Knee: exercise for knee osteoarthritis (prototype)</title>
+<meta name="claude:search" content="Interactive prototype of an exercise guide for people with knee osteoarthritis. A visitor answers short questions about knee pain, daily function and weekly activity, gets a programme stage with exercises and doses, logs pain after a session to see whether to progress, hold or reduce, and compares themselves with similar people in a simulated cohort. Warm paper-like design with green ink and serif headings. Also called knee arthritis exercise planner or knee OA self-management tool.">
+<style>
+:root{--paper:#f6f1e7;--ink:#1f2a22;--mut:#5f6a5f;--green:#2f5d45;--green2:#dfe9df;--rust:#b4532a;--rust2:#f6e2d6;--sand:#e9dfcc;--line:#d6cbb6;--amber:#9a6b12;--amber2:#f5e8c6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(246,241,231,.94);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:10px 24px;flex-wrap:wrap}
+.top b{color:var(--green);font-size:18px;letter-spacing:.3px}
+.top nav{display:flex;gap:2px;flex-wrap:wrap}
+.top a{font-size:13px;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:4px}
+.top a:hover{background:var(--sand)}
+.proto{background:var(--amber2);color:#5b3f08;font-size:13px;padding:8px 24px;border-bottom:1px solid #e6d29c}
+</style>
+<header class="top sans"><b>Move the Knee</b><nav><a href="#check">1 Check</a><a href="#plan">2 Your plan</a><a href="#log">3 After a session</a><a href="#like">4 People like you</a><a href="#session">5 Session</a><a href="#week">6 Week</a><a href="#diary">7 Diary</a><a href="#test">8 Test</a><a href="#quiz">9 Quiz</a><a href="#model">10 AI</a><a href="#trust">Trust</a><a href="#ailog">AI log</a><a href="#src">Sources and limits</a></nav></header>
+<div class="proto sans" style="background:#f6e2d6;border-color:#e3b59c;color:#7a2f12"><b>Not a diagnostic tool.</b> This site does not diagnose knee osteoarthritis or any other condition and does not replace a doctor or physiotherapist. It is an educational exercise guide for people whose knee osteoarthritis has already been diagnosed by a clinician.</div>
+<div class="proto sans"><b>Prototype for the course blog.</b> The exercise rules are a draft still to be checked against clinical guidelines. Section 4 runs on <b>simulated data</b>; the final version will use the real Osteoarthritis Initiative data. Nothing you type leaves your browser.</div>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:0 24px 60px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:44px 0 20px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;font-weight:600}
+.hero h1 em{color:var(--rust);font-style:italic}
+.hero p{font-size:18px;color:var(--mut);margin:0}
+.knee svg{width:100%;height:auto}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="hero">
+  <div>
+    <h1>Knee osteoarthritis?<br>Learn how <em>movement</em> fits in.</h1>
+    <p>Guidelines recommend exercise as a core part of living with knee osteoarthritis. This is an educational guide to the exercise side: where people usually start, how much, and what to do when the knee answers back.</p>
+  </div>
+  <div class="knee" aria-hidden="true">
+    <svg viewBox="0 0 300 230">
+      <path d="M60 20 C 80 70, 110 100, 130 112" stroke="#2f5d45" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M150 128 C 175 150, 205 185, 240 212" stroke="#2f5d45" stroke-width="20" fill="none" stroke-linecap="round"/>
+      <circle cx="140" cy="120" r="24" fill="#f6e2d6" stroke="#b4532a" stroke-width="4"/>
+      <path d="M118 118 q22 14 44 0" stroke="#b4532a" stroke-width="3" fill="none" stroke-dasharray="4 4"/>
+      <path d="M190 60 q30 10 40 40" stroke="#9a6b12" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#9a6b12"/></marker></defs>
+      <text x="200" y="50" font-size="13" fill="#5f6a5f" font-style="italic">load, gradually</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.road{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:10px 0 20px}
+.road h3{margin:0 0 4px;font-size:20px}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 6px}
+@media(max-width:720px){.pipe{grid-template-columns:1fr 1fr}}
+.pp{border-radius:6px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;position:relative;border:1px solid var(--line);background:#fff}
+.pp b{display:block;font-size:14px;margin-bottom:2px}
+.pp .st{display:inline-block;margin-top:6px;font:600 10px system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:3px}
+.pp.done{border-color:var(--green)}.pp.done .st{background:var(--green);color:#fff}
+.pp.next{border-color:#c9a85a;border-style:dashed}.pp.next .st{background:var(--amber2);color:#6b4a0b}
+.pp.later{border-style:dashed;opacity:.85}.pp.later .st{background:#ece5d6;color:#6d6656}
+.status{float:right;font:600 11px system-ui,sans-serif;letter-spacing:.4px;padding:3px 9px;border-radius:3px;text-transform:uppercase;margin-top:8px}
+.status.b{background:var(--green2);color:var(--green)}.status.s{background:var(--amber2);color:#6b4a0b}.status.m{background:#e7e0f3;color:#4b3a78}
+</style>
+<div class="road" id="road">
+  <h3>Prototype v0.1: what is built, what comes next</h3>
+  <p class="small sans" style="margin:0">This is the first version. The interface and the exercise logic work now. The real dataset and the machine-learning model are the next steps. Sections that use simulated data or wait for the real model carry a label: <span class="status s" style="float:none">Simulated data</span> <span class="status m" style="float:none">AI: after data</span></p>
+  <div class="pipe">
+    <div class="pp done"><b>1. Interface</b>Questions, plan, session player, diary, test, quiz.<br><span class="st">Done</span></div>
+    <div class="pp done"><b>2. Exercise rules</b>Stages and the pain rule, written by hand.<br><span class="st">Draft, to check</span></div>
+    <div class="pp next"><b>3. Get the data</b>Register for the Osteoarthritis Initiative and download it.<br><span class="st">Next</span></div>
+    <div class="pp later"><b>4. Train the model</b>Clean the data, train, test on unseen people.<br><span class="st">After data</span></div>
+    <div class="pp later"><b>5. Connect</b>Put the trained model into section 10 and section 4.<br><span class="st">Final version</span></div>
+  </div>
+</div>
+
+<style>
+section.blk{padding:34px 0 10px;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 4px;font-weight:600}
+h2 .num{display:inline-block;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;text-align:center;line-height:38px;font-size:18px;margin-right:10px;vertical-align:3px;font-family:system-ui,sans-serif}
+.sub{color:var(--mut);margin:0 0 16px}
+.panel{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:12px 0}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 22px}
+.q label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.q select,.q input[type=number]{width:100%;font:15px system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.q input[type=range]{width:100%;accent-color:var(--green)}
+.flags label{display:flex;gap:8px;font-size:15px;margin:5px 0}
+.btn{font:15px system-ui,sans-serif;background:var(--green);color:#fff;border:0;border-radius:4px;padding:10px 20px;cursor:pointer}
+.btn:hover{background:#244a37}
+</style>
+<section class="blk" id="check">
+  <h2><span class="num">1</span>How is your knee today?</h2>
+  <p class="sub">Eight questions. About one minute. These questions do not test whether you have osteoarthritis; they only place you in an exercise stage. If your knee pain has not been checked by a clinician, see one first.</p>
+  <div class="panel sans">
+    <div class="qs">
+      <div class="q"><label for="age">Age</label><input type="number" id="age" min="40" max="90" value="62"></div>
+      <div class="q"><label for="pain">Knee pain when walking, last week: <b id="painV">4</b>/10</label><input type="range" id="pain" min="0" max="10" value="4"></div>
+      <div class="q"><label for="chair">Getting up from a chair</label><select id="chair"><option value="easy">Easy, without hands</option><option value="hands">I need my hands</option><option value="hard">Very hard</option></select></div>
+      <div class="q"><label for="stairs">Stairs</label><select id="stairs"><option value="easy">Easy</option><option value="rail">With the rail</option><option value="hard">Very hard or avoided</option></select></div>
+      <div class="q"><label for="walk">Walking 30 minutes in one go</label><select id="walk"><option value="yes">Yes</option><option value="no">No</option></select></div>
+      <div class="q"><label for="mins">Minutes of moderate activity per week (brisk walking, cycling...)</label><input type="number" id="mins" min="0" max="900" value="60"></div>
+      <div class="q"><label for="weeks">Weeks of regular knee exercise so far</label><select id="weeks"><option value="0">None yet</option><option value="2">1 to 2 weeks</option><option value="4">3 to 5 weeks</option><option value="8">6 weeks or more</option></select></div>
+    </div>
+    <div class="flags" style="margin-top:16px">
+      <div style="font-size:14px;color:var(--mut)">Warning signs. Tick any that apply.</div>
+      <label><input type="checkbox" class="fl" value="A hot, red, very swollen knee, with or without fever"> A hot, red, very swollen knee, with or without fever</label>
+      <label><input type="checkbox" class="fl" value="The knee locks and cannot straighten"> The knee locks and cannot straighten</label>
+      <label><input type="checkbox" class="fl" value="Sudden large swelling after a fall or twist"> Sudden large swelling after a fall or twist</label>
+      <label><input type="checkbox" class="fl" value="Calf pain, swelling and warmth"> Calf pain, swelling and warmth</label>
+      <label><input type="checkbox" class="fl" value="Night pain with weight loss or feeling unwell"> Night pain with weight loss or feeling unwell</label>
+    </div>
+    <p style="margin:18px 0 0"><button class="btn" id="go">Make my plan</button></p>
+  </div>
+</section>
+
+<style>
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:6px 0 16px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stg{padding:12px 14px;background:#fffdf8;border-right:1px solid var(--line)}
+.stg:last-child{border-right:0}
+.stg b{display:block;font-size:17px}
+.stg span{font-size:13px;color:var(--mut)}
+.stg.on{background:var(--green);color:#fff}
+.stg.on span{color:#d7e6da}
+.stop{background:var(--rust2);border-left:5px solid var(--rust);padding:16px 18px;border-radius:4px}
+table.ex{width:100%;border-collapse:collapse;font-size:15px}
+table.ex th,table.ex td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ex th{font:12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.bar{height:16px;background:var(--sand);border-radius:8px;position:relative;margin:8px 0 4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:8px}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--rust)}
+.tag{display:inline-block;font:600 11px system-ui,sans-serif;letter-spacing:.4px;padding:2px 8px;border-radius:3px;text-transform:uppercase}
+.tag.d{background:var(--amber2);color:#6b4a0b}
+.tag.s{background:var(--green2);color:var(--green)}
+.tag.x{background:var(--rust2);color:var(--rust)}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<section class="blk" id="plan">
+  <h2><span class="num">2</span>Your plan</h2>
+  <p class="sub">A three-stage programme. Each stage is about loading the knee a little more than last time.</p>
+  <div id="planOut" class="panel"><p class="small sans">Answer the questions above and press "Make my plan".</p></div>
+</section>
+
+<style>
+.verdict{font-size:22px;font-weight:600;margin:6px 0}
+.verdict.up{color:var(--green)}.verdict.hold{color:var(--amber)}.verdict.down{color:var(--rust)}
+</style>
+<section class="blk" id="log">
+  <h2><span class="num">3</span>After a session: progress, hold or reduce?</h2>
+  <p class="sub">Some pain during knee exercise is acceptable. What matters is how much, and whether it has settled by the next morning.</p>
+  <div class="panel sans">
+    <div class="qs">
+      <div class="q"><label for="dpain">Highest pain during the session: <b id="dpainV">3</b>/10</label><input type="range" id="dpain" min="0" max="10" value="3"></div>
+      <div class="q"><label for="morning">Next morning, compared with usual</label><select id="morning"><option value="same">Same or better</option><option value="worse">Worse, but settled within the day</option><option value="much">Worse and still worse in the evening</option></select></div>
+      <div class="q"><label for="swell">Swelling after the session</label><select id="swell"><option value="no">No</option><option value="yes">Yes</option></select></div>
+    </div>
+    <div id="logOut" style="margin-top:14px"></div>
+    <p class="small"><span class="tag d">Draft rule</span> Based on the pain-monitoring idea used in knee rehabilitation (pain up to 5/10 during exercise is accepted if it settles by the next morning). Thresholds must be checked against the original source before the final version.</p>
+  </div>
+</section>
+
+<style>
+.likegrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+@media(max-width:720px){.likegrid{grid-template-columns:1fr}}
+.likegrid svg{width:100%;height:auto;display:block}
+.simbanner{background:repeating-linear-gradient(135deg,#f5e8c6 0 12px,#efdfb4 12px 24px);color:#5b3f08;font:600 13px system-ui,sans-serif;padding:8px 12px;border-radius:4px;margin-bottom:12px}
+</style>
+<section class="blk" id="like">
+  <span class="status s">Simulated data</span>
+  <h2><span class="num">4</span>People like you</h2>
+  <p class="sub">What happened over two years to people of your age and pain level, split by how active they were.</p>
+  <div class="panel sans">
+    <div class="simbanner">SIMULATED DATA. These 4,796 people are generated by the page to show how the tool will work. The final version will use the real Osteoarthritis Initiative cohort (4,796 participants aged 45 to 79).</div>
+    <div class="likegrid">
+      <svg id="likeChart" viewBox="0 0 460 280"></svg>
+      <div id="likeText"></div>
+    </div>
+    <div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:14px">
+      <label for="whatIf" style="font-size:15px"><b>What if?</b> Move the slider to change your weekly activity: <b id="wiV">60</b> min per week</label>
+      <input type="range" id="whatIf" min="0" max="300" step="10" value="60" style="width:100%;accent-color:#2f5d45">
+      <div id="wiOut" style="font-size:15px"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:14px system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.player{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+@media(max-width:720px){.player{grid-template-columns:1fr}}
+.big{font:700 64px system-ui,sans-serif;color:var(--green);line-height:1}
+.dots{display:flex;gap:6px;margin:8px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--sand);display:inline-block}
+.dots i.on{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
+.fig svg{width:100%;max-width:240px;display:block;margin:auto}
+.fig .mv{animation:bob 2.4s ease-in-out infinite;transform-origin:120px 150px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.week{display:grid;grid-template-columns:110px repeat(7,1fr);gap:4px;font:13px system-ui,sans-serif}
+.week div{padding:6px 4px;text-align:center}
+.week .cell{background:#fff;border:1px solid var(--line);border-radius:4px;cursor:pointer;min-height:32px;user-select:none}
+.week .cell.str{background:var(--green);color:#fff}
+.week .cell.walk{background:#7fa58c;color:#fff}
+.week .cell.rest{background:var(--sand)}
+.diaryrow{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.diaryrow .q{flex:1 1 160px}
+svg.chart{width:100%;height:auto;display:block}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px}
+.card .ans{margin-top:8px;font-size:14px;display:none}
+.card.done .ans{display:block}
+.card button{font:13px system-ui,sans-serif;margin-right:6px;padding:5px 12px;border-radius:4px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+</style>
+<section class="blk" id="session">
+  <h2><span class="num">5</span>Do a session now</h2>
+  <p class="sub">Pick an exercise from your stage. Count your repetitions and let the timer handle the rest.</p>
+  <div class="panel sans">
+    <div class="tabs" id="exTabs"></div>
+    <div class="player">
+      <div class="fig"><svg viewBox="0 0 240 220" aria-hidden="true">
+        <rect x="150" y="130" width="60" height="10" fill="#d6cbb6"/><rect x="200" y="130" width="8" height="70" fill="#d6cbb6"/><rect x="152" y="140" width="8" height="60" fill="#d6cbb6"/>
+        <g class="mv" id="figMove"><circle cx="120" cy="58" r="16" fill="none" stroke="#2f5d45" stroke-width="6"/><line x1="120" y1="74" x2="120" y2="135" stroke="#2f5d45" stroke-width="7" stroke-linecap="round"/><line x1="120" y1="92" x2="88" y2="118" stroke="#2f5d45" stroke-width="6" stroke-linecap="round"/><line x1="120" y1="92" x2="152" y2="118" stroke="#2f5d45" stroke-width="6" stroke-linecap="round"/></g>
+        <line x1="120" y1="135" x2="102" y2="168" stroke="#b4532a" stroke-width="7" stroke-linecap="round"/><line x1="102" y1="168" x2="110" y2="205" stroke="#2f5d45" stroke-width="7" stroke-linecap="round"/>
+        <line x1="120" y1="135" x2="138" y2="168" stroke="#b4532a" stroke-width="7" stroke-linecap="round"/><line x1="138" y1="168" x2="130" y2="205" stroke="#2f5d45" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="102" cy="168" r="6" fill="#f6e2d6" stroke="#b4532a" stroke-width="2"/><circle cx="138" cy="168" r="6" fill="#f6e2d6" stroke="#b4532a" stroke-width="2"/>
+        <line x1="20" y1="208" x2="220" y2="208" stroke="#d6cbb6" stroke-width="3"/></svg>
+        <p class="small" style="text-align:center;margin:4px 0 0">Move slowly: about 2 seconds up, 2 seconds down.</p></div>
+      <div>
+        <div id="exName" style="font:600 20px Georgia,serif"></div>
+        <div class="small" id="exDose"></div>
+        <div style="display:flex;gap:20px;align-items:end;margin-top:10px"><div><div class="small">Repetitions</div><div class="big" id="repN">0</div></div><div><div class="small">Set</div><div class="big" id="setN" style="font-size:40px">1</div></div></div>
+        <div class="dots" id="setDots"></div>
+        <p><button class="btn" id="repBtn">+1 repetition</button> <button class="btn ghost" id="setBtn">Finish set, start rest</button></p>
+        <div id="restBox" class="small"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="week">
+  <h2><span class="num">6</span>Plan your week</h2>
+  <p class="sub">Click a slot to cycle: strength, walk or cycle (30 min), rest. The totals update as you go.</p>
+  <div class="panel sans">
+    <div class="week" id="weekGrid"></div>
+    <div id="weekSum" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="blk" id="diary">
+  <h2><span class="num">7</span>Pain diary</h2>
+  <p class="sub">Log each session. The chart shows whether your knee is getting used to the load.</p>
+  <div class="panel sans">
+    <div class="diaryrow">
+      <div class="q"><label for="dDur">Pain during session (0 to 10)</label><input type="number" id="dDur" min="0" max="10" value="3"></div>
+      <div class="q"><label for="dNext">Pain next morning (0 to 10)</label><input type="number" id="dNext" min="0" max="10" value="2"></div>
+      <div class="q"><label for="dReps">Sit-to-stand repetitions done</label><input type="number" id="dReps" min="0" max="100" value="20"></div>
+      <div><button class="btn" id="dAdd">Add session</button> <button class="btn ghost" id="dDemo">Fill 8 example sessions</button> <button class="btn ghost" id="dClear">Clear</button></div>
+    </div>
+    <svg class="chart" id="diaryChart" viewBox="0 0 900 260"></svg>
+    <div id="diaryText" class="small"></div>
+  </div>
+</section>
+
+<section class="blk" id="test">
+  <h2><span class="num">8</span>30-second chair stand test</h2>
+  <p class="sub">A common test of leg strength. Arms crossed, stand up fully and sit down as many times as you can in 30 seconds. Repeat every 2 weeks to see progress.</p>
+  <div class="panel sans">
+    <div class="player">
+      <div style="text-align:center"><div class="small">Time left</div><div class="big" id="tTime">30</div><div class="small" style="margin-top:10px">Stands counted</div><div class="big" id="tCount" style="color:var(--rust)">0</div></div>
+      <div><p><button class="btn" id="tStart">Start 30 s</button> <button class="btn ghost" id="tTap" disabled>Tap each time you stand</button></p>
+        <div id="tHist"></div>
+        <p class="small"><span class="tag d">To add</span> Age and sex reference values (Rikli and Jones) will be added after checking the original source.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="quiz">
+  <h2><span class="num">9</span>Myth or fact?</h2>
+  <p class="sub">Four things people with knee osteoarthritis often hear.</p>
+  <div class="quiz sans" id="quizBox"></div>
+</section>
+
+<style>
+.aibox{background:#fbf9ff;border:2px dashed #8d7cc0;border-radius:8px;padding:20px 22px;margin:12px 0}
+.aigrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.aigrid{grid-template-columns:1fr}}
+.aiout{background:#fff;border:1px solid #d9d0ee;border-radius:6px;padding:16px;position:relative;overflow:hidden}
+.aiout:before{content:"EXAMPLE OUTPUT \00B7 MODEL NOT TRAINED YET";display:block;margin:-16px -16px 10px;background:#4b3a78;color:#fff;font:700 11px system-ui,sans-serif;letter-spacing:.6px;padding:6px 16px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:13px system-ui,sans-serif;margin:14px 0 0}
+.flow span{background:#fff;border:1px solid #d9d0ee;border-radius:4px;padding:6px 10px}
+.flow i{color:#8d7cc0;font-style:normal}
+.fbar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.fbar div{height:10px;border-radius:5px}
+</style>
+<section class="blk" id="model">
+  <span class="status m">AI: after data</span>
+  <h2><span class="num" style="background:#4b3a78">10</span>AI prediction (coming next)</h2>
+  <p class="sub">The part that will run on the real data. You give your profile, the model trained on thousands of real people predicts how your knee pain may change in two years.</p>
+  <div class="aibox sans">
+    <div class="aigrid">
+      <div>
+        <div style="font:600 15px system-ui,sans-serif;margin-bottom:8px;color:#4b3a78">Input</div>
+        <div class="qs" style="grid-template-columns:1fr 1fr">
+          <div class="q"><label for="mAge">Age</label><input type="number" id="mAge" value="62" min="45" max="79"></div>
+          <div class="q"><label for="mSex">Sex</label><select id="mSex"><option>Female</option><option>Male</option></select></div>
+          <div class="q"><label for="mBmi">BMI (kg/m²)</label><input type="number" id="mBmi" value="28" min="16" max="50"></div>
+          <div class="q"><label for="mPain">Pain (0 to 10)</label><input type="number" id="mPain" value="4" min="0" max="10"></div>
+          <div class="q"><label for="mFun">Function score KOOS (0 to 100)</label><input type="number" id="mFun" value="65" min="0" max="100"></div>
+          <div class="q"><label for="mAct">Activity, min per week</label><input type="number" id="mAct" value="60" min="0" max="900"></div>
+        </div>
+        <p style="margin:12px 0 0"><button class="btn" id="mGo" style="background:#4b3a78">Predict</button></p>
+        <div class="flow"><span>Your input</span><i>&#8594;</i><span>Model trained on OAI data</span><i>&#8594;</i><span>Prediction + uncertainty</span><i>&#8594;</i><span>Plain-language explanation</span></div>
+      </div>
+      <div class="aiout" id="mOut"><p class="small">Press "Predict" to see what the result will look like.</p></div>
+    </div>
+    <p class="small" style="margin:14px 0 0;color:#7a2f12"><b>The prediction will not be a diagnosis.</b> It will describe what happened on average to people with a similar profile in a research cohort. It cannot say what will happen to one person, and it must not be used to decide on treatment without a clinician.</p>
+    <p class="small" style="margin:14px 0 0"><b>How it will be built:</b> data from the Osteoarthritis Initiative (4,796 people followed every year; we will keep only those with knee osteoarthritis); the model learns from each person's starting profile what happened to their pain two years later. We will test it on people it has never seen, compare it with a simple baseline (everyone gets the average), and report the error. <b>Right now</b> the numbers on the right come from a fixed formula, only to show the layout.</p>
+  </div>
+</section>
+
+<style>
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.trust div{background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:4px;padding:12px 14px;font:14px/1.5 system-ui,sans-serif}
+.trust b{display:block;font-size:15px;margin-bottom:3px}
+table.log{width:100%;border-collapse:collapse;font:13px/1.45 system-ui,sans-serif}
+table.log th,table.log td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.log th{background:var(--sand);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+table.log td.todo{color:#9a6b12;font-style:italic}
+</style>
+<section class="blk" id="trust">
+  <h2>Why you can trust it (and where not yet)</h2>
+  <div class="trust">
+    <div><b>Sources</b>The reference list is still to be completed. Every figure on this page will be linked to a checked source before the final version.</div>
+    <div><b>Labels show what is not real yet</b>Sections that use simulated data or wait for the real dataset are labelled.</div>
+    <div><b>Warning signs stop the tool</b>If you tick a warning sign in section 1 (hot or red knee, locking, sudden swelling, calf pain, night pain with weight loss), no plan is given and you are sent to a doctor.</div>
+    <div><b>Real data next</b>The final version runs on the Osteoarthritis Initiative after access is approved. Until then, only published figures and clearly simulated data are used.</div>
+    <div><b>Not a diagnosis</b>It is an educational exercise guide. It does not diagnose and does not replace a clinician.</div>
+  </div>
+</section>
+
+<section class="blk" id="ailog">
+  <h2>AI use log</h2>
+  <div class="panel"><p style="margin:0">AI tools used: Claude Opus 5.5, Claude Fable 5.2.</p></div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:16px}
+.fact b{display:block;font-size:30px;color:var(--green);line-height:1.1}
+.fact span{font-size:14px;color:var(--mut)}
+</style>
+<section class="blk" id="why">
+  <h2>Why exercise</h2>
+  <div class="facts">
+    <div class="fact"><b>139</b><span>randomised trials (12,468 people) in the 2024 Cochrane review of exercise for knee osteoarthritis.</span></div>
+    <div class="fact"><b>12</b><span>supervised exercise sessions, twice a week for 6 weeks, plus 2 to 3 education sessions in the Danish GLA:D programme.</span></div>
+    <div class="fact"><b>150</b><span>minutes or more of moderate activity per week: the WHO target for adults, also for people with chronic conditions.</span></div>
+    <div class="fact"><b>4,796</b><span>people followed for years in the Osteoarthritis Initiative, a public research dataset.</span></div>
+  </div>
+</section>
+
+<section class="blk" id="ai">
+  <h2>Where AI fits</h2>
+  <div class="panel">
+    <p><b>In this prototype:</b> sections 2 and 3 run on fixed rules written by hand. Section 4 matches you with similar people by age and pain (a nearest-neighbour search) in simulated data. No AI model runs on this page.</p>
+    <p><b>In the final version:</b></p>
+    <p>1. A prediction model trained on the real Osteoarthritis Initiative data estimates how pain and function may change over two years for someone with your profile, with and without more physical activity. We will report how accurate it is on people it has not seen, and compare it with a simple baseline.</p>
+    <p>2. A language model turns the prediction into a short plain-language explanation (section 10). 3. We will test whether a general chatbot gives safe exercise advice for knee osteoarthritis, and list where it differs from the guideline-based plan.</p>
+    <p>4. The AI tools used to build the site (for code, wording and searching) are listed in the AI use log with dates and versions.</p>
+  </div>
+</section>
+
+<section class="blk" id="src">
+  <h2>Sources and limits</h2>
+  <div class="panel">
+    <p><span class="tag x">To be done</span> References: to be completed before the final version.</p>
+    <p><span class="tag x">Not yet sourced</span> The exercise list, sets and repetitions, and the warning-sign list are drafts written for the prototype.</p>
+    <h3 style="margin-bottom:4px">Limits</h3>
+    <p class="sans" style="font-size:15px"><b>Not a diagnostic tool and not a medical device.</b> This is an educational prototype. It assumes knee osteoarthritis has already been diagnosed by a clinician. Section 4 uses simulated numbers. The real dataset covers adults aged 45 to 79 in the United States and may not represent everyone. It includes people who have knee osteoarthritis and people who only have risk factors, so the model will be trained only on those with knee osteoarthritis, which lowers the number of people. How physical activity was measured (questionnaire score or minutes per week) must be checked once the data is available.</p>
+  </div>
+</section>
+</main>
+<footer class="sans" style="border-top:1px solid var(--line);padding:18px 24px;font-size:13px;color:var(--mut);text-align:center">Prototype, M1 PAEH, Université Paris-Saclay. Module: AI in Medicine, Physical Activity, Exercise and Health.</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var STAGES=[
+ {name:"Start",sub:"weeks 1 to 2: learn the movements",
+  ex:[["Sit to stand from a chair","2 sets of 8, use hands if needed","Thigh and hip strength for daily life"],
+      ["Straight leg raise, lying","2 sets of 10 each leg","Front thigh muscle without bending the knee"],
+      ["Heel raises holding a table","2 sets of 10","Calf strength and balance"],
+      ["Knee bend and straighten, sitting","2 sets of 15","Keeps the joint moving"],
+      ["Walking at a comfortable pace","10 to 15 min, most days","Starts the weekly activity total"]]},
+ {name:"Build",sub:"weeks 3 to 6: more load",
+  ex:[["Sit to stand without hands","3 sets of 10, lower chair over time","Stronger thighs, easier stairs"],
+      ["Step-ups on a low step","3 sets of 8 each leg","Stairs and balance"],
+      ["Mini squats with support","3 sets of 10","Strength through a bigger range"],
+      ["Balance on one leg","3 x 20 to 30 s each leg","Knee control"],
+      ["Brisk walking or cycling","20 to 30 min, 4 to 5 days","Toward 150 min a week"]]},
+ {name:"Keep going",sub:"week 7 onward: make it a habit",
+  ex:[["Squats or leg press with added weight","3 sets of 8 to 12","Keeps strength rising"],
+      ["Higher step-ups or lunges","3 sets of 8 each leg","Function for stairs and slopes"],
+      ["Balance on an unstable surface","3 x 30 s each leg","Knee control"],
+      ["Brisk walking, cycling or swimming","150 min a week or more","WHO activity target"],
+      ["Group class or club activity","Once a week or more","Helps keep going long term"]]}
+];
+function stageOf(a){
+  if(a.weeks<3||a.pain>=7||a.chair==="hard")return 0;
+  if(a.weeks<6||a.walk==="no"||a.stairs==="hard")return 1;
+  return 2;
+}
+function read(){return {age:+$("age").value||62,pain:+$("pain").value,chair:$("chair").value,stairs:$("stairs").value,walk:$("walk").value,mins:Math.max(0,+$("mins").value||0),weeks:+$("weeks").value};}
+function plan(){
+  var a=read(),out=$("planOut");
+  var flags=[].slice.call(document.querySelectorAll(".fl:checked")).map(function(x){return x.value;});
+  if(flags.length){
+    out.innerHTML='<div class="stop"><b>Please do not start or continue this programme yet. See a doctor first.</b><br>You reported: '+flags.join("; ")+'. These can mean an infection, a blood clot, a mechanical block or another problem that exercise will not fix.<br><span class="small sans">Warning-sign list: prototype draft, to be checked against a guideline.</span></div>';
+    window.__plan={stop:true};return;
+  }
+  var s=stageOf(a),S=STAGES[s];
+  var h='<div class="stages sans">'+STAGES.map(function(x,i){return '<div class="stg'+(i===s?' on':'')+'"><b>'+(i+1)+'. '+x.name+'</b><span>'+x.sub+'</span></div>';}).join("")+'</div>';
+  h+='<p style="font-size:19px;margin:0 0 8px">Your answers match stage <b>'+(s+1)+': '+S.name+'</b>.</p><p class="small sans" style="margin:0 0 8px">General example based on exercise programmes for knee osteoarthritis. Discuss it with your physiotherapist before you start.</p>';
+  var why=[];
+  if(s===0){if(a.weeks<3)why.push("you have done fewer than 3 weeks of regular exercise");if(a.pain>=7)why.push("walking pain is 7/10 or more");if(a.chair==="hard")why.push("getting up from a chair is very hard");}
+  if(s===1){if(a.weeks<6)why.push("you have done fewer than 6 weeks");if(a.walk==="no")why.push("30 minutes of walking is not yet possible");if(a.stairs==="hard")why.push("stairs are very hard");}
+  if(why.length)h+='<p class="small sans">Why: '+why.join(", ")+'.</p>';
+  h+='<table class="ex"><tr><th>Exercise</th><th>Dose</th><th>What it is for</th></tr>'+S.ex.map(function(e){return '<tr><td>'+e[0]+'</td><td class="sans">'+e[1]+'</td><td class="small">'+e[2]+'</td></tr>';}).join("")+'</table>';
+  h+='<p class="small sans" style="margin-top:8px">Strength exercises 2 to 3 times a week on non-consecutive days. <span class="tag d">Draft doses</span></p>';
+  var pct=Math.min(100,a.mins/300*100);
+  h+='<h3 style="margin:18px 0 0">Weekly activity</h3><div class="bar"><i style="width:'+pct+'%"></i><u style="left:50%"></u></div><div class="small sans">'+a.mins+' min per week. Red line: 150 min, the WHO target. Scale goes to 300 min.</div>';
+  if(a.mins<150)h+='<p class="sans" style="font-size:15px">Add about '+Math.min(30,Math.ceil((150-a.mins)/5/5)*5)+' minutes per active day over the next weeks, not all at once.</p>';
+  out.innerHTML=h;
+  window.__plan={stop:false,stage:s+1};
+  like(a);
+}
+function logic(){
+  var p=+$("dpain").value,m=$("morning").value,sw=$("swell").value,v,cls,txt;
+  if(p>5||m==="much"||sw==="yes"){v="Reduce";cls="down";txt="Pain went above 5/10, lasted into the evening, or the knee swelled. The general rule suggests fewer repetitions or less load next time. Talk to your physiotherapist if this happens often.";}
+  else if(m==="worse"){v="Hold";cls="hold";txt="Pain stayed acceptable but the knee was worse the next morning. The general rule suggests keeping the same dose next time.";}
+  else{v="Progress";cls="up";txt="Pain stayed at 5/10 or below and settled by the next morning. The general rule suggests adding a little more next time, for example 2 more repetitions.";}
+  $("logOut").innerHTML='<div class="verdict '+cls+'">General rule: '+v.toLowerCase()+'</div><p style="margin:0">'+txt+' Your physiotherapist can adapt this to you.</p>';
+  window.__log=v;
+}
+
+/* simulated cohort: seeded so everyone sees the same numbers */
+var seed=20261214;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+function gauss(){var u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+var SIM=[];for(var i=0;i<4796;i++){
+  var age=Math.round(45+rnd()*34),pain=Math.max(0,Math.min(10,Math.round(3.5+2.2*gauss()))),act=Math.max(0,Math.round(120+90*gauss()));
+  var change=0.25-0.006*Math.min(act,300)+0.02*(age-62)-0.12*(pain-3.5)+1.3*gauss();
+  SIM.push({age:age,pain:pain,act:act,chg:change});
+}
+function like(a){
+  var ag=Math.min(79,Math.max(45,a.age));
+  var nb=SIM.filter(function(r){return Math.abs(r.age-ag)<=5&&Math.abs(r.pain-a.pain)<=1;});
+  var hi=nb.filter(function(r){return r.act>=150;}),lo=nb.filter(function(r){return r.act<150;});
+  function mean(x){return x.length?x.reduce(function(s,r){return s+r.chg;},0)/x.length:0;}
+  function share(x){return x.length?Math.round(100*x.filter(function(r){return r.chg<=-1;}).length/x.length):0;}
+  var mh=mean(hi),ml=mean(lo),sh=share(hi),sl=share(lo);
+  var W=460,H=280,L=50,B=44,T=20,R=20,mx=3;
+  var Y=function(v){return T+(H-T-B)*(mx-v)/(2*mx);};
+  var s='';[-3,-2,-1,0,1,2,3].forEach(function(t){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="'+(t===0?'#8a8170':'#e6dccb')+'"/><text x="'+(L-8)+'" y="'+(Y(t)+4)+'" font-size="11" text-anchor="end" fill="#5f6a5f">'+(t>0?'+':'')+t+'</text>';});
+  [[ml,"Less than 150 min/week",lo.length,"#b4532a",130],[mh,"150 min/week or more",hi.length,"#2f5d45",310]].forEach(function(g){
+    var y0=Y(0),y1=Y(Math.max(-mx,Math.min(mx,g[0])));
+    s+='<rect x="'+(g[4]-45)+'" y="'+Math.min(y0,y1)+'" width="90" height="'+Math.abs(y1-y0)+'" fill="'+g[3]+'" rx="3"/>';
+    s+='<text x="'+g[4]+'" y="'+(g[0]<0?y1+16:y1-6)+'" font-size="13" text-anchor="middle" fill="#1f2a22" font-weight="600">'+(g[0]>0?'+':'')+g[0].toFixed(1)+'</text>';
+    s+='<text x="'+g[4]+'" y="'+(H-24)+'" font-size="12" text-anchor="middle" fill="#1f2a22">'+g[1]+'</text><text x="'+g[4]+'" y="'+(H-9)+'" font-size="11" text-anchor="middle" fill="#5f6a5f">n = '+g[2]+'</text>';
+  });
+  s+='<text x="14" y="'+(T+((H-T-B)/2))+'" font-size="11" fill="#5f6a5f" transform="rotate(-90 14 '+(T+((H-T-B)/2))+')" text-anchor="middle">Change in pain after 2 years (0 to 10 scale)</text>';
+  $("likeChart").innerHTML=s;
+  $("likeText").innerHTML='<p style="margin-top:0"><b>'+nb.length+'</b> simulated people are similar to you (age '+(ag-5)+' to '+(ag+5)+', walking pain '+Math.max(0,a.pain-1)+' to '+Math.min(10,a.pain+1)+').</p><p>Among the more active ones, <b>'+sh+'%</b> improved by at least 1 point. Among the less active ones, <b>'+sl+'%</b> did.</p><p class="small">Negative numbers mean less pain. Simulated data: the gap between the groups was built into the simulation, so it shows how the tool works, not a real result. Even with real data, this compares groups that differ in many ways; it does not prove that the activity caused the change.</p>';
+  window.__like={n:nb.length,hi:mh,lo:ml};
+}
+/* what-if: mean change among simulated neighbours within 30 min of chosen activity */
+function whatIf(){
+  var a=read(),ag=Math.min(79,Math.max(45,a.age)),v=+$("whatIf").value;$("wiV").textContent=v;
+  var nb=SIM.filter(function(r){return Math.abs(r.age-ag)<=5&&Math.abs(r.pain-a.pain)<=1&&Math.abs(r.act-v)<=30;});
+  var m=nb.length?nb.reduce(function(s,r){return s+r.chg;},0)/nb.length:0;
+  $("wiOut").innerHTML=nb.length<10?'Too few similar people at this activity level to show a number.':'Similar people doing about '+v+' min per week: average pain change <b>'+(m>0?'+':'')+m.toFixed(1)+'</b> points over 2 years (n = '+nb.length+'). <span class="tag d">Simulated</span>';
+  window.__wi={n:nb.length,m:m};
+}
+$("whatIf").oninput=whatIf;
+
+/* session player */
+var curEx=0,reps=0,set=1,restT=null;
+function exList(){var a=read();return STAGES[window.__plan&&!window.__plan.stop?window.__plan.stage-1:stageOf(a)].ex.slice(0,4);}
+function parseSets(d){var m=d.match(/(\d+) sets? of (\d+)/);return m?{s:+m[1],r:+m[2]}:{s:3,r:10};}
+function drawEx(){
+  var L=exList();$("exTabs").innerHTML=L.map(function(e,i){return '<button data-i="'+i+'" class="'+(i===curEx?'on':'')+'">'+e[0]+'</button>';}).join("");
+  var e=L[curEx]||L[0],p=parseSets(e[1]);$("exName").textContent=e[0];$("exDose").textContent=e[1]+". "+e[2]+".";
+  $("repN").textContent=reps;$("setN").textContent=Math.min(set,p.s);
+  var d="";for(var i=1;i<=p.s;i++)d+='<i class="'+(i<set?'on':'')+'"></i>';$("setDots").innerHTML=d;
+}
+$("exTabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;curEx=+b.dataset.i;reps=0;set=1;clearInterval(restT);$("restBox").textContent="";drawEx();};
+$("repBtn").onclick=function(){reps++;var p=parseSets(exList()[curEx][1]);$("repN").textContent=reps;if(reps===p.r)$("restBox").textContent="Target reached for this set.";};
+$("setBtn").onclick=function(){
+  var p=parseSets(exList()[curEx][1]);
+  if(set>=p.s){$("restBox").innerHTML='<b style="color:#2f5d45">Exercise done: '+p.s+' sets.</b> Log the pain in section 3 or the diary below.';set=p.s+1;reps=0;drawEx();return;}
+  set++;reps=0;drawEx();var t=60;clearInterval(restT);
+  $("restBox").innerHTML='Rest: <b id="rt">60</b> s';
+  restT=setInterval(function(){t--;var el=$("rt");if(el)el.textContent=t;if(t<=0){clearInterval(restT);$("restBox").innerHTML='<b>Go: set '+set+'.</b>';}},1000);
+};
+
+/* weekly planner */
+var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],ROWS=["Morning","Evening"],CYC=["","str","walk","rest"],LBL={"":"",str:"Strength",walk:"Walk 30",rest:"Rest"};
+var WK={};
+function drawWeek(){
+  var h='<div></div>'+DAYS.map(function(d){return '<div><b>'+d+'</b></div>';}).join("");
+  ROWS.forEach(function(r,ri){h+='<div style="text-align:left">'+r+'</div>';DAYS.forEach(function(d,di){var k=ri+"-"+di,v=WK[k]||"";h+='<div class="cell '+v+'" data-k="'+k+'">'+LBL[v]+'</div>';});});
+  $("weekGrid").innerHTML=h;
+  var str=0,walk=0,strDays=[];Object.keys(WK).forEach(function(k){if(WK[k]==="str"){str++;strDays.push(+k.split("-")[1]);}if(WK[k]==="walk")walk++;});
+  var mins=walk*30+str*20;strDays.sort();var back=false;for(var i=1;i<strDays.length;i++)if(strDays[i]-strDays[i-1]===1)back=true;
+  var msg=[];
+  msg.push('<b>'+mins+' min</b> of activity planned (strength counted as 20 min). Target 150.');
+  msg.push(str<2?'Add strength: aim for 2 to 3 sessions.':(str>3?'More than 3 strength sessions: the knee may need more recovery.':'Strength: '+str+' sessions, good.'));
+  if(back)msg.push('Two strength sessions on consecutive days: leave a day between them.');
+  var pct=Math.min(100,mins/300*100);
+  $("weekSum").innerHTML='<div class="bar"><i style="width:'+pct+'%"></i><u style="left:50%"></u></div>'+msg.map(function(m){return '<div>'+m+'</div>';}).join("");
+  window.__week={mins:mins,str:str,back:back};
+}
+$("weekGrid").onclick=function(e){var c=e.target.closest(".cell");if(!c)return;var k=c.dataset.k,v=WK[k]||"";WK[k]=CYC[(CYC.indexOf(v)+1)%CYC.length];drawWeek();};
+
+/* pain diary */
+var D=[];try{D=JSON.parse(localStorage.getItem("mtk_diary")||"[]");}catch(e){D=[];}
+function saveD(){try{localStorage.setItem("mtk_diary",JSON.stringify(D));}catch(e){}}
+function drawDiary(){
+  var W=900,H=260,L=40,R=50,T=16,B=36,n=Math.max(D.length,6);
+  var X=function(i){return L+(W-L-R)*(n<=1?0:i/(n-1));},Y=function(v){return T+(H-T-B)*(1-v/10);};
+  var maxR=Math.max(30,Math.max.apply(null,D.map(function(d){return d.r;}).concat([0])));
+  var YR=function(v){return T+(H-T-B)*(1-v/maxR);};
+  var s='<rect x="'+L+'" y="'+Y(10)+'" width="'+(W-L-R)+'" height="'+(Y(5)-Y(10))+'" fill="#f6e2d6" opacity=".5"/><text x="'+(L+6)+'" y="'+(Y(10)+14)+'" font-size="11" fill="#b4532a">above 5/10: reduce</text>';
+  for(var t=0;t<=10;t+=2)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="#eee4d3"/><text x="'+(L-6)+'" y="'+(Y(t)+4)+'" font-size="11" text-anchor="end" fill="#5f6a5f">'+t+'</text>';
+  s+='<text x="'+(W-R+14)+'" y="'+(T+10)+'" font-size="11" fill="#9a6b12">reps</text><text x="'+(W-R+14)+'" y="'+(YR(maxR/2)+4)+'" font-size="11" fill="#9a6b12">'+Math.round(maxR/2)+'</text>';
+  if(D.length){
+    D.forEach(function(d,i){s+='<rect x="'+(X(i)-9)+'" y="'+YR(d.r)+'" width="18" height="'+(H-B-YR(d.r))+'" fill="#e9d7a8"/>';s+='<text x="'+X(i)+'" y="'+(H-B+16)+'" font-size="11" text-anchor="middle" fill="#5f6a5f">'+(i+1)+'</text>';});
+    [["d","#b4532a"],["m","#2f5d45"]].forEach(function(k){var p="";D.forEach(function(d,i){p+=(i?"L":"M")+X(i)+","+Y(d[k[0]]);});s+='<path d="'+p+'" fill="none" stroke="'+k[1]+'" stroke-width="3"/>';D.forEach(function(d,i){s+='<circle cx="'+X(i)+'" cy="'+Y(d[k[0]])+'" r="4.5" fill="'+k[1]+'"/>';});});
+  } else s+='<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" font-size="14" fill="#5f6a5f">No sessions yet. Add one, or fill example sessions.</text>';
+  s+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" font-size="11" text-anchor="middle" fill="#5f6a5f">Session</text>';
+  $("diaryChart").innerHTML=s;
+  var txt='<span style="color:#b4532a">&#9679;</span> pain during &nbsp; <span style="color:#2f5d45">&#9679;</span> pain next morning &nbsp; <span style="color:#c9a85a">&#9632;</span> repetitions. ';
+  if(D.length>=4){var a=D.slice(0,2),b=D.slice(-2),av=function(x,k){return (x[0][k]+x[1][k])/2;};
+    var dp=av(b,"m")-av(a,"m"),dr=av(b,"r")-av(a,"r");
+    txt+=dr>0&&dp<=0?'<b>Good sign:</b> more repetitions and no more morning pain than at the start.':dp>0?'<b>Watch:</b> morning pain is higher than at the start. Hold or reduce the load.':'<b>Stable.</b> Try a small progression if pain stays at 5/10 or below.';}
+  else txt+='Log at least 4 sessions to see a trend.';
+  $("diaryText").innerHTML=txt;window.__diary=D.length;
+}
+$("dAdd").onclick=function(){var c=function(v,mx){return Math.max(0,Math.min(mx,+v||0));};D.push({d:c($("dDur").value,10),m:c($("dNext").value,10),r:c($("dReps").value,100)});saveD();drawDiary();};
+$("dDemo").onclick=function(){D=[{d:5,m:4,r:12},{d:5,m:4,r:14},{d:6,m:5,r:15},{d:4,m:3,r:16},{d:4,m:3,r:18},{d:3,m:3,r:20},{d:4,m:2,r:22},{d:3,m:2,r:24}];saveD();drawDiary();};
+$("dClear").onclick=function(){D=[];saveD();drawDiary();};
+
+/* chair stand test */
+var TH=[],tc=0,tt=null;
+$("tStart").onclick=function(){tc=0;var left=30;$("tCount").textContent=0;$("tTime").textContent=30;$("tTap").disabled=false;$("tStart").disabled=true;clearInterval(tt);
+  tt=setInterval(function(){left--;$("tTime").textContent=left;if(left<=0){clearInterval(tt);$("tTap").disabled=true;$("tStart").disabled=false;TH.push(tc);
+    $("tHist").innerHTML='<b>Results so far:</b> '+TH.map(function(v,i){return 'test '+(i+1)+': '+v;}).join(", ")+(TH.length>1?'. Change since first test: '+(TH[TH.length-1]-TH[0]>=0?'+':'')+(TH[TH.length-1]-TH[0])+' stands.':'.');window.__test=TH.slice();}},1000);};
+$("tTap").onclick=function(){tc++;$("tCount").textContent=tc;};
+
+/* quiz */
+var QZ=[["Exercise wears out the knee faster.","Myth","Guidelines recommend exercise as a core part of care, and the Cochrane review found it reduces pain and improves function."],
+ ["Some pain during exercise is acceptable.","Fact","Mild pain that settles by the next day is usually acceptable. This is the idea behind the pain rule in section 3."],
+ ["If the X-ray looks bad, exercise will not help.","Myth","The X-ray picture and the amount of pain often do not match well. Exercise is recommended across severity levels."],
+ ["Stronger thigh muscles help the knee.","Fact","Strengthening the thigh and hip muscles is a core part of knee osteoarthritis programmes such as GLA:D."]];
+$("quizBox").innerHTML=QZ.map(function(q,i){return '<div class="card" data-i="'+i+'"><div style="font:600 16px Georgia,serif;margin-bottom:8px">"'+q[0]+'"</div><button data-a="Myth">Myth</button><button data-a="Fact">Fact</button><div class="ans"></div></div>';}).join("")+'<p class="small" style="grid-column:1/-1"><span class="tag d">To verify</span> Explanations to be linked to specific sources in the final version.</p>';
+$("quizBox").onclick=function(e){var b=e.target.closest("button");if(!b)return;var c=b.closest(".card"),q=QZ[+c.dataset.i],ok=b.dataset.a===q[1];c.classList.add("done");c.querySelector(".ans").innerHTML='<b style="color:'+(ok?'#2f5d45':'#b4532a')+'">'+(ok?'Right':'Not quite')+': '+q[1]+'.</b> '+q[2];};
+
+/* AI placeholder: fixed formula, layout only */
+$("mGo").onclick=function(){
+  var g=function(i,d){var v=+$(i).value;return isNaN(v)?d:v;};
+  var age=g("mAge",62),bmi=g("mBmi",28),p=Math.max(0,Math.min(10,g("mPain",4))),f=g("mFun",65),act=Math.max(0,g("mAct",60));
+  function pred(a){return Math.max(0,Math.min(10,p+0.25+0.03*(age-62)+0.05*(bmi-27)-0.01*(f-65)-0.004*Math.min(a,300)));}
+  var now=pred(act),more=pred(Math.max(act,150));
+  var fac=[["Activity level",Math.min(act,300)*0.004],["BMI",Math.abs(bmi-27)*0.05],["Age",Math.abs(age-62)*0.03],["Function score",Math.abs(f-65)*0.01]].sort(function(a,b){return b[1]-a[1];});
+  var mx=fac[0][1]||1;
+  $("mOut").innerHTML='<div class="small">Predicted pain in 2 years</div><div style="font:700 44px system-ui,sans-serif;color:#4b3a78;line-height:1.1">'+now.toFixed(1)+'<span style="font-size:18px;color:#6d6656"> / 10</span></div><div class="small">Likely range: '+Math.max(0,now-1.5).toFixed(1)+' to '+Math.min(10,now+1.5).toFixed(1)+'</div>'
+   +'<div style="margin:12px 0;padding:10px;background:#f3effb;border-radius:4px;font-size:14px">Similar people who did 150 min of activity per week: <b>'+more.toFixed(1)+'</b> on average. This is a pattern in the data; it does not show that more activity would cause this change for you.</div>'
+   +'<div class="small" style="margin-bottom:4px">What drove this prediction</div>'+fac.map(function(x){return '<div class="fbar"><span style="width:110px">'+x[0]+'</span><div style="width:'+Math.max(4,120*x[1]/mx)+'px;background:#8d7cc0"></div></div>';}).join("")
+   +'<p class="small" style="margin-bottom:0">Explanation (will be written by the AI from the model output): "People with a profile like yours who were more active tended to report less pain two years later. This is a pattern in the data, not a promise."</p>';
+  window.__model={now:now,more:more};
+};
+
+$("pain").oninput=function(){$("painV").textContent=this.value;};
+$("dpain").oninput=function(){$("dpainV").textContent=this.value;logic();};
+$("morning").onchange=logic;$("swell").onchange=logic;
+$("go").onclick=function(){plan();curEx=0;reps=0;set=1;drawEx();$("whatIf").value=Math.min(300,Math.round(read().mins/10)*10);whatIf();document.getElementById("plan").scrollIntoView();};
+plan();logic();drawEx();WK={"0-0":"str","1-1":"walk","0-3":"str","1-5":"walk"};drawWeek();drawDiary();whatIf();
+window.__t={stageOf:stageOf};
+})();
+</script>
+</body>
+</html>
