@@ -1,0 +1,33 @@
+# Move the Knee
+
+An educational website about exercise for people with knee osteoarthritis, with a machine learning model that estimates knee pain two years ahead.
+
+Live site: https://theightcoder8.github.io/move-the-knee/
+
+Course project, M1 PAEH, Université Paris-Saclay. Module: AI in Medicine, Physical Activity, Exercise and Health.
+
+**Not a diagnostic tool.** For education only. It does not replace a doctor or physiotherapist.
+
+## Files
+
+- `index.html`: the website (one file, runs in the browser).
+- `train_model.py`: trains and tests the model.
+- `model.json`: the trained model (one formula, no participant data).
+
+## The model
+
+- Data: Osteoarthritis Initiative (OAI), 2,378 people with knee osteoarthritis on X-ray.
+- Inputs (first visit): age, sex, BMI, WOMAC pain, WOMAC function, PASE activity score.
+- Output: WOMAC knee pain (0 to 20) two years later.
+- Method: linear regression, tested by 5-fold cross-validation (each person predicted by a model that never saw them).
+- Result: average error 1.98 points, against 2.79 when everyone is given the average.
+
+## Data
+
+The OAI data is **not** in this repository: its data use terms forbid sharing it. To rerun the training, request access yourself at https://nda.nih.gov/oai, download "All Clinical - SAS" and "General - SAS" from Full Downloads, then run:
+
+```
+python train_model.py /path/to/AllClinical_SAS /path/to/General_SAS
+```
+
+Data used in this project were obtained from the Osteoarthritis Initiative (OAI) database. The OAI is a public-private partnership comprised of five contracts (N01-AR-2-2258; N01-AR-2-2259; N01-AR-2-2260; N01-AR-2-2261; N01-AR-2-2262) funded by the National Institutes of Health, a branch of the Department of Health and Human Services, and conducted by the OAI Study Investigators. Private funding partners include Merck Research Laboratories; Novartis Pharmaceuticals Corporation, GlaxoSmithKline; and Pfizer, Inc. The results are the sole opinion of the authors and not of the NIH or the other funding partners.

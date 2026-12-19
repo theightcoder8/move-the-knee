@@ -1,0 +1,12 @@
+# OAI data must never be pushed (NDA data use terms)
+*.sas7bdat
+*.sas7bcat
+*.xpt
+*.zip
+data/
+AllClinical_SAS/
+General_SAS/
+
+# System files
+.DS_Store
+__pycache__/

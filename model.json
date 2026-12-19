@@ -1,0 +1,41 @@
+{
+  "model": "linear regression",
+  "predicts": "WOMAC knee pain (0-20) at 24 months",
+  "intercept": 0.4918,
+  "coefficients": {
+    "age": -0.0138,
+    "female": 0.1823,
+    "bmi": 0.0355,
+    "pain_now": 0.3648,
+    "function_now": 0.0718,
+    "activity_PASE": 0.0004
+  },
+  "inputs": {
+    "age": "years",
+    "female": "1 = female, 0 = male",
+    "bmi": "kg/m2",
+    "pain_now": "WOMAC pain 0-20",
+    "function_now": "WOMAC function 0-68",
+    "activity_PASE": "PASE questionnaire score"
+  },
+  "trained_on": 2378,
+  "test_results_5fold": {
+    "guess the average": {
+      "MAE": 2.79,
+      "R2": -0.0
+    },
+    "pain now only": {
+      "MAE": 2.01,
+      "R2": 0.38
+    },
+    "linear regression, 6 inputs": {
+      "MAE": 1.98,
+      "R2": 0.4
+    },
+    "random forest, 6 inputs": {
+      "MAE": 1.98,
+      "R2": 0.39
+    }
+  },
+  "data": "Osteoarthritis Initiative (NDA Collection 2343)"
+}
