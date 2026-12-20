@@ -10,6 +10,18 @@
     "function_now": 0.0718,
     "activity_PASE": 0.0004
   },
+  "means": {
+    "age": 62.47,
+    "female": 0.58,
+    "bmi": 29.45,
+    "pain_now": 3.59,
+    "function_now": 11.14,
+    "activity_PASE": 156.95
+  },
+  "error_range_80pct": {
+    "low": -2.7,
+    "high": 3.53
+  },
   "inputs": {
     "age": "years",
     "female": "1 = female, 0 = male",
@@ -37,5 +49,7 @@
       "R2": 0.39
     }
   },
+  "within_2_points_pct": 65.6,
+  "within_3_points_pct": 79.5,
   "data": "Osteoarthritis Initiative (NDA Collection 2343)"
 }

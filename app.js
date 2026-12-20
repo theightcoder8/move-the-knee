@@ -68,8 +68,16 @@ $("weekGrid").onclick=function(e){var c=e.target.closest(".cell");if(!c)return;v
 drawWeek();
 
 /* prediction model: linear regression trained on OAI data (train_model.py, model.json) */
+/* Fallback copy of model.json, used only if the file cannot be loaded (for example when the page is opened from disk). */
 var M={b0:0.4918,w:{age:-0.0138,female:0.1823,bmi:0.0355,pain:0.3648,fun:0.0718,act:0.0004},
- mean:{age:62.47,female:0.58,bmi:29.45,pain:3.59,fun:11.14,act:156.95},lo:-2.7,hi:3.53};
+ mean:{age:62.47,female:0.58,bmi:29.45,pain:3.59,fun:11.14,act:156.95},lo:-2.7,hi:3.53,src:"built-in copy"};
+var KEYS={age:"age",female:"female",bmi:"bmi",pain:"pain_now",fun:"function_now",act:"activity_PASE"};
+function useModel(j){
+  var w={},mean={};
+  for(var k in KEYS){if(typeof j.coefficients[KEYS[k]]!=="number"||typeof j.means[KEYS[k]]!=="number")throw new Error("model.json is missing "+KEYS[k]);w[k]=j.coefficients[KEYS[k]];mean[k]=j.means[KEYS[k]];}
+  M={b0:j.intercept,w:w,mean:mean,lo:j.error_range_80pct.low,hi:j.error_range_80pct.high,src:"model.json (trained on "+j.trained_on+" people)"};
+}
+if(window.fetch){fetch("model.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(useModel).catch(function(){});}
 $("mGo").onclick=function(){
   var g=function(i,d,a,b){var v=+$(i).value;if(isNaN(v)||$(i).value==="")v=d;return Math.max(a,Math.min(b,v));};
   var x={age:g("mAge",62,45,79),female:$("mSex").value==="Female"?1:0,bmi:g("mBmi",29,17,48),pain:g("mPain",4,0,20),fun:g("mFun",11,0,68),act:g("mAct",157,0,530)};
@@ -85,7 +93,8 @@ $("mGo").onclick=function(){
    +'<div class="box" style="margin:0 0 12px;padding:12px 14px">In testing, 8 in 10 people with an estimate like this had a real score between <b>'+lo.toFixed(1)+'</b> and <b>'+hi.toFixed(1)+'</b>.</div>'
    +'<div class="small" style="margin-bottom:4px">What moved your estimate, compared with an average person in the data ('+avg.toFixed(1)+'). Right means higher pain, left means lower.</div>'
    +fac.map(function(f){var w=Math.max(2,60*Math.abs(f[1])/mx);return '<div class="fbar"><span style="width:118px">'+f[0]+'</span><div style="width:60px;display:flex;justify-content:flex-end">'+(f[1]<0?'<div style="width:'+w+'px;height:10px;border-radius:5px;background:var(--acc)"></div>':'')+'</div><div style="width:1px;height:14px;background:#999"></div><div style="width:60px">'+(f[1]>0?'<div style="width:'+w+'px;height:10px;border-radius:5px;background:var(--warn)"></div>':'')+'</div><span style="width:44px;text-align:right">'+(f[1]>0?'+':'')+f[1].toFixed(2)+'</span></div>';}).join("");
-  window.__model={pred:pr,lo:lo,hi:hi};
+  $("mOut").innerHTML+='<p class="small" style="margin:10px 0 0">Model loaded from: '+M.src+'.</p>';
+  window.__model={pred:pr,lo:lo,hi:hi,src:M.src};
 };
 
 /* pages */

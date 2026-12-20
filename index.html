@@ -184,6 +184,10 @@
     <tr><td>All six inputs, linear regression (used here)</td><td>1.98</td></tr>
     <tr><td>All six inputs, random forest</td><td>1.98</td></tr></table>
   <p>65.6% of predictions were within 2 points of the real score, and 79.5% within 3 points. The random forest was no more accurate, so we kept the simpler model, which can be explained input by input.</p>
+  <h2>How reliable is it?</h2>
+  <p><b>How sure are we of the error?</b> Resampling the 2,378 people 2,000 times (bootstrap) puts the average error between 1.91 and 2.06 points (95% confidence interval). The gain over guessing the average is between 0.73 and 0.88 points.</p>
+  <p><b>Is it equally accurate for everyone?</b> No. The error is about 1.5 points for people with little pain today (0 to 4) but 2.8 points for 5 to 9 and 3.4 points for 10 or more. It is also a little larger for women (2.07) than men (1.86), and for higher BMI. So the estimate is least precise for the people with the most pain.</p>
+  <p><b>Are the estimates too high or too low?</b> Neither, on average. When people are grouped by their estimate, the average real pain in each group is close to the average estimate.</p>
   <p><b>What it learned.</b> Today's pain carries almost all of the prediction. The activity score barely changed it. That does not mean exercise does not help: trials show that it does (see <a href="#t4">Exercise as treatment</a>). It means one activity questionnaire, in people who were not given a programme, says little about their future pain once today's pain is known.</p>
 </div>
 

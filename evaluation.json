@@ -1,0 +1,110 @@
+{
+  "n": 2378,
+  "MAE": 1.98,
+  "MAE_95CI": [
+    1.91,
+    2.06
+  ],
+  "MAE_baseline": 2.79,
+  "gain_over_baseline": 0.81,
+  "gain_95CI": [
+    0.73,
+    0.88
+  ],
+  "error_by_group": {
+    "Sex": {
+      "Men": {
+        "MAE": 1.86,
+        "n": 1005
+      },
+      "Women": {
+        "MAE": 2.07,
+        "n": 1373
+      }
+    },
+    "Age": {
+      "45-59": {
+        "MAE": 2.03,
+        "n": 943
+      },
+      "60-69": {
+        "MAE": 2.04,
+        "n": 790
+      },
+      "70-79": {
+        "MAE": 1.83,
+        "n": 645
+      }
+    },
+    "Pain today": {
+      "0-4": {
+        "MAE": 1.5,
+        "n": 1600
+      },
+      "5-9": {
+        "MAE": 2.82,
+        "n": 567
+      },
+      "10-20": {
+        "MAE": 3.37,
+        "n": 211
+      }
+    },
+    "BMI": {
+      "under 25": {
+        "MAE": 1.56,
+        "n": 444
+      },
+      "25-30": {
+        "MAE": 1.96,
+        "n": 930
+      },
+      "over 30": {
+        "MAE": 2.18,
+        "n": 1004
+      }
+    }
+  },
+  "calibration": [
+    {
+      "mean_predicted": 0.58,
+      "mean_real": 0.61
+    },
+    {
+      "mean_predicted": 0.87,
+      "mean_real": 0.57
+    },
+    {
+      "mean_predicted": 1.16,
+      "mean_real": 1.14
+    },
+    {
+      "mean_predicted": 1.55,
+      "mean_real": 1.61
+    },
+    {
+      "mean_predicted": 2.02,
+      "mean_real": 2.06
+    },
+    {
+      "mean_predicted": 2.6,
+      "mean_real": 2.51
+    },
+    {
+      "mean_predicted": 3.31,
+      "mean_real": 3.49
+    },
+    {
+      "mean_predicted": 4.19,
+      "mean_real": 4.57
+    },
+    {
+      "mean_predicted": 5.43,
+      "mean_real": 5.47
+    },
+    {
+      "mean_predicted": 7.87,
+      "mean_real": 7.59
+    }
+  ]
+}
