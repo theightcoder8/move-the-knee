@@ -1,226 +1,217 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Move the Knee</title>
-<meta name="description" content="Educational guide to exercise for people with knee osteoarthritis, with a pain prediction model trained on the Osteoarthritis Initiative.">
-<link rel="stylesheet" href="style.css">
+<meta content="Educational guide to exercise for people with knee osteoarthritis, with a pain prediction model trained on the Osteoarthritis Initiative." name="description"/>
+<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
 <header><div class="hwrap">
-  <a class="logo" href="#home">Move <span>the Knee</span></a>
-  <nav><a href="#home">Home</a><a href="#learn">Learn</a><a href="#plan">Your plan</a><a href="#week">Your week</a><a href="#predict">Predict</a><a href="#about">About</a></nav>
+<a class="logo" href="#home">Move <span>the Knee</span></a>
+<nav><a data-i18n="s1" href="#home">Home</a><a data-i18n="s2" href="#learn">Learn</a><a data-i18n="s3" href="#plan">Your plan</a><a data-i18n="s4" href="#week">Your week</a><a data-i18n="s5" href="#predict">Predict</a><a data-i18n="s6" href="#about">About</a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="Changer de langue / Change language">FR</button>
 </div></header>
-<div class="note"><b>Not a diagnostic tool.</b> For people whose knee osteoarthritis has already been diagnosed. It does not replace a doctor or physiotherapist.</div>
-
+<div class="note" data-i18n="s7"><b>Not a diagnostic tool.</b> For people whose knee osteoarthritis has already been diagnosed. It does not replace a doctor or physiotherapist.</div>
 <main>
-
 <!-- HOME -->
 <div class="page" id="page-home">
-  <h1>Living with knee osteoarthritis? Exercise can help.</h1>
-  <p class="lead">Move the Knee explains what knee osteoarthritis is, why exercise is recommended, and how to get started safely. It also has a tool that estimates how your knee pain may change over two years, based on real research data.</p>
-  <div class="choices">
-    <a class="choice" href="#learn"><b>Learn</b><span>Nine short topics: what knee osteoarthritis is, why it hurts, and how exercise helps.</span></a>
-    <a class="choice" href="#plan"><b>Your plan</b><span>Answer a few questions and get a starting level with five exercises.</span></a>
-    <a class="choice" href="#week"><b>Your week</b><span>Put strength, walking and rest days into a weekly calendar.</span></a>
-    <a class="choice" href="#predict"><b>Predict</b><span>Estimate your knee pain in two years with a model trained on 2,378 people.</span></a>
-  </div>
-  <div class="box">
-    <h3 style="margin-top:0">Before you start</h3>
-    <p style="margin:0">This site is for education. Talk to your doctor or physiotherapist before starting a new exercise programme, especially if your pain is severe or getting worse.</p>
-  </div>
+<h1 data-i18n="s8">Living with knee osteoarthritis? Exercise can help.</h1>
+<p class="lead" data-i18n="s9">Move the Knee explains what knee osteoarthritis is, why exercise is recommended, and how to get started safely. It also has a tool that estimates how your knee pain may change over two years, based on real research data.</p>
+<div class="choices">
+<a class="choice" href="#learn"><b data-i18n="s10">Learn</b><span data-i18n="s11">Nine short topics: what knee osteoarthritis is, why it hurts, and how exercise helps.</span></a>
+<a class="choice" href="#plan"><b data-i18n="s12">Your plan</b><span data-i18n="s13">Answer a few questions and get a starting level with five exercises.</span></a>
+<a class="choice" href="#week"><b data-i18n="s14">Your week</b><span data-i18n="s15">Put strength, walking and rest days into a weekly calendar.</span></a>
+<a class="choice" href="#predict"><b data-i18n="s16">Predict</b><span data-i18n="s17">Estimate your knee pain in two years with a model trained on 2,378 people.</span></a>
 </div>
-
+<div class="box">
+<h3 data-i18n="s18" style="margin-top:0">Before you start</h3>
+<p data-i18n="s19" style="margin:0">This site is for education. Talk to your doctor or physiotherapist before starting a new exercise programme, especially if your pain is severe or getting worse.</p>
+</div>
+</div>
 <!-- LEARN -->
 <div class="page" id="page-learn">
-  <h1>Learn about knee osteoarthritis</h1>
-  <p class="lead">There is a lot of old advice about knees and exercise. Read these topics before you start your plan. Each one takes a minute or two.</p>
-  <ol class="toc">
-    <li><a href="#t1">What is knee osteoarthritis?</a></li>
-    <li><a href="#t2">Why does it hurt?</a></li>
-    <li><a href="#t3">What treatments are recommended?</a></li>
-    <li><a href="#t4">Exercise as treatment</a></li>
-    <li><a href="#t5">Which exercise?</a></li>
-    <li><a href="#t6">How to start</a></li>
-    <li><a href="#t7">Pain during exercise</a></li>
-    <li><a href="#t8">Other ways to manage pain</a></li>
-    <li><a href="#t9">Learn more</a></li>
-  </ol>
-
-  <section class="topic" id="t1"><h2>1. What is knee osteoarthritis?</h2>
-    <p>Osteoarthritis is the most common joint condition. In the knee, it affects the whole joint: the smooth cartilage that covers the ends of the bones, the bone underneath, the lining of the joint and the muscles around it.</p>
-    <p>It is more common after the age of 45, in people who carry extra weight, and after an old knee injury. The usual signs are knee pain when you use it, stiffness after rest, and sometimes swelling.</p>
-    <p>Osteoarthritis is not simply "wear and tear". The joint keeps repairing itself, and many people stay active for years.</p>
-  </section>
-
-  <section class="topic" id="t2"><h2>2. Why does it hurt?</h2>
-    <p>Knee pain comes from several things at once: changes in the joint, weaker muscles around the knee, inflammation, sleep, mood and stress.</p>
-    <p>The X-ray and the amount of pain often do not match. Some people with a "bad" X-ray have little pain, and others with a small change have a lot. So the X-ray alone does not decide what you can do.</p>
-    <p>Pain is a warning signal, but in osteoarthritis it does not always mean damage. Guidelines recommend staying active rather than resting the knee.</p>
-  </section>
-
-  <section class="topic" id="t3"><h2>3. What treatments are recommended?</h2>
-    <p>International guidelines agree on three core treatments for everyone with knee osteoarthritis:</p>
-    <ul><li><b>Learning about the condition</b> and how to manage it yourself.</li>
-    <li><b>Exercise</b>, such as strengthening, walking or tai chi.</li>
-    <li><b>Weight loss</b>, if you are overweight.</li></ul>
-    <p>Other options, such as pain medicines, injections, a walking stick or a knee brace, can help some people. These are decisions to make with your doctor. Surgery, such as a knee replacement, is an option for some people when other treatments no longer help.</p>
-    <p class="src">Sources: Bannuru et al. (2019), OARSI guidelines; Kolasinski et al. (2020), ACR/Arthritis Foundation guideline.</p>
-  </section>
-
-  <section class="topic" id="t4"><h2>4. Exercise as treatment</h2>
-    <p>Exercise is one of the best-studied treatments for knee osteoarthritis. A 2024 Cochrane review combined 139 trials with 12,468 people. Compared with no exercise, exercise may reduce pain and likely improves physical function in the short term. The size of the benefit varies from person to person.</p>
-    <p>In Denmark, nearly 10,000 people with knee or hip osteoarthritis took part in the GLA:D programme, which combines education and supervised exercise. On average their pain went down after three months, and the improvement was still there after one year.</p>
-    <p>Exercise can cause some temporary soreness, but guidelines recommend it for everyone with knee osteoarthritis.</p>
-    <p class="src">Sources: Lawford et al. (2024), Cochrane review; Skou &amp; Roos (2017), GLA:D.</p>
-  </section>
-
-  <section class="topic" id="t5"><h2>5. Which exercise?</h2>
-    <p>No single type of exercise is clearly better than another. The best exercise is the one you will keep doing. A good programme usually has:</p>
-    <ul><li><b>Strengthening</b> for the thigh and hip muscles, on two or more days a week.</li>
-    <li><b>Activity that makes you breathe a little faster</b>, such as walking, cycling or swimming. For adults, the World Health Organization recommends 150 to 300 minutes a week, built up slowly.</li>
-    <li><b>Balance and movement</b>, such as tai chi or yoga, if you enjoy them.</li></ul>
-    <p class="src">Sources: Lawford et al. (2024); Bull et al. (2020), WHO guidelines; Kolasinski et al. (2020).</p>
-  </section>
-
-  <section class="topic" id="t6"><h2>6. How to start</h2>
-    <p>Start with a small amount that feels easy, then add a little each week. Pick a time of day and a place where exercise fits your routine. Writing down what you did helps you see progress.</p>
-    <p>The benefit builds up over weeks, not days, so give it time. A physiotherapist can check your technique and adapt the exercises to you.</p>
-    <p><a class="btn" href="#plan">Go to your plan</a></p>
-  </section>
-
-  <section class="topic" id="t7"><h2>7. Pain during exercise</h2>
-    <p>Some knee pain during exercise is normal and is not a sign of harm. A rule of thumb many physiotherapists use:</p>
-    <ul><li><b>Mild pain</b> that settles by the next morning: you can keep going, and add a little next time.</li>
-    <li><b>Pain that is still worse the next morning</b>: keep the same amount next time.</li>
-    <li><b>Strong pain, or new swelling</b>: do less next time, and tell your physiotherapist if it keeps happening.</li></ul>
-    <div class="warnbox"><b>Stop and see a doctor</b> if your knee becomes hot, red and very swollen, if it locks and cannot straighten, if it swells suddenly after a fall or twist, if your calf is painful, swollen and warm, or if you have night pain with weight loss or feel unwell.</div>
-    <p class="small">This rule of thumb is general guidance written for this project and has not yet been checked against a specific guideline. Your physiotherapist can adapt it to you.</p>
-  </section>
-
-  <section class="topic" id="t8"><h2>8. Other ways to manage pain</h2>
-    <p>Alongside exercise, guidelines mention several things that can help some people:</p>
-    <ul><li>Heat or cold on the knee for short-term relief.</li>
-    <li>Tai chi or yoga.</li>
-    <li>Programmes that teach ways to cope with pain, such as cognitive behavioural therapy.</li>
-    <li>A walking stick, or a knee brace, if a clinician recommends one.</li></ul>
-    <p>Medicines, including creams and tablets, should be discussed with your doctor or pharmacist.</p>
-    <p class="src">Source: Kolasinski et al. (2020), ACR/Arthritis Foundation guideline.</p>
-  </section>
-
-  <section class="topic" id="t9"><h2>9. Learn more</h2>
-    <ul>
-      <li><a href="https://mykneeexercise.org.au">My Knee Exercise</a>: a free 6-month programme from the University of Melbourne. Our Learn section follows its list of topics.</li>
-      <li><a href="https://escape-pain.org">ESCAPE-pain</a>: an education and exercise programme for knee and hip pain from the UK.</li>
-      <li><a href="https://versusarthritis.org/about-arthritis/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-knees">Versus Arthritis</a>: knee exercises with videos.</li>
-    </ul>
-  </section>
+<h1 data-i18n="s20">Learn about knee osteoarthritis</h1>
+<p class="lead" data-i18n="s21">There is a lot of old advice about knees and exercise. Read these topics before you start your plan. Each one takes a minute or two.</p>
+<ol class="toc">
+<li data-i18n="s22"><a href="#t1">What is knee osteoarthritis?</a></li>
+<li data-i18n="s23"><a href="#t2">Why does it hurt?</a></li>
+<li data-i18n="s24"><a href="#t3">What treatments are recommended?</a></li>
+<li data-i18n="s25"><a href="#t4">Exercise as treatment</a></li>
+<li data-i18n="s26"><a href="#t5">Which exercise?</a></li>
+<li data-i18n="s27"><a href="#t6">How to start</a></li>
+<li data-i18n="s28"><a href="#t7">Pain during exercise</a></li>
+<li data-i18n="s29"><a href="#t8">Other ways to manage pain</a></li>
+<li data-i18n="s30"><a href="#t9">Learn more</a></li>
+</ol>
+<section class="topic" id="t1"><h2 data-i18n="s31">1. What is knee osteoarthritis?</h2>
+<p data-i18n="s32">Osteoarthritis is the most common joint condition. In the knee, it affects the whole joint: the smooth cartilage that covers the ends of the bones, the bone underneath, the lining of the joint and the muscles around it.</p>
+<p data-i18n="s33">It is more common after the age of 45, in people who carry extra weight, and after an old knee injury. The usual signs are knee pain when you use it, stiffness after rest, and sometimes swelling.</p>
+<p data-i18n="s34">Osteoarthritis is not simply "wear and tear". The joint keeps repairing itself, and many people stay active for years.</p>
+</section>
+<section class="topic" id="t2"><h2 data-i18n="s35">2. Why does it hurt?</h2>
+<p data-i18n="s36">Knee pain comes from several things at once: changes in the joint, weaker muscles around the knee, inflammation, sleep, mood and stress.</p>
+<p data-i18n="s37">The X-ray and the amount of pain often do not match. Some people with a "bad" X-ray have little pain, and others with a small change have a lot. So the X-ray alone does not decide what you can do.</p>
+<p data-i18n="s38">Pain is a warning signal, but in osteoarthritis it does not always mean damage. Guidelines recommend staying active rather than resting the knee.</p>
+</section>
+<section class="topic" id="t3"><h2 data-i18n="s39">3. What treatments are recommended?</h2>
+<p data-i18n="s40">International guidelines agree on three core treatments for everyone with knee osteoarthritis:</p>
+<ul><li data-i18n="s41"><b>Learning about the condition</b> and how to manage it yourself.</li>
+<li data-i18n="s42"><b>Exercise</b>, such as strengthening, walking or tai chi.</li>
+<li data-i18n="s43"><b>Weight loss</b>, if you are overweight.</li></ul>
+<p data-i18n="s44">Other options, such as pain medicines, injections, a walking stick or a knee brace, can help some people. These are decisions to make with your doctor. Surgery, such as a knee replacement, is an option for some people when other treatments no longer help.</p>
+<p class="src" data-i18n="s45">Sources: Bannuru et al. (2019), OARSI guidelines; Kolasinski et al. (2020), ACR/Arthritis Foundation guideline.</p>
+</section>
+<section class="topic" id="t4"><h2 data-i18n="s46">4. Exercise as treatment</h2>
+<p data-i18n="s47">Exercise is one of the best-studied treatments for knee osteoarthritis. A 2024 Cochrane review combined 139 trials with 12,468 people. Compared with no exercise, exercise may reduce pain and likely improves physical function in the short term. The size of the benefit varies from person to person.</p>
+<p data-i18n="s48">In Denmark, nearly 10,000 people with knee or hip osteoarthritis took part in the GLA:D programme, which combines education and supervised exercise. On average their pain went down after three months, and the improvement was still there after one year.</p>
+<p data-i18n="s49">Exercise can cause some temporary soreness, but guidelines recommend it for everyone with knee osteoarthritis.</p>
+<p class="src" data-i18n="s50">Sources: Lawford et al. (2024), Cochrane review; Skou &amp; Roos (2017), GLA:D.</p>
+</section>
+<section class="topic" id="t5"><h2 data-i18n="s51">5. Which exercise?</h2>
+<p data-i18n="s52">No single type of exercise is clearly better than another. The best exercise is the one you will keep doing. A good programme usually has:</p>
+<ul><li data-i18n="s53"><b>Strengthening</b> for the thigh and hip muscles, on two or more days a week.</li>
+<li data-i18n="s54"><b>Activity that makes you breathe a little faster</b>, such as walking, cycling or swimming. For adults, the World Health Organization recommends 150 to 300 minutes a week, built up slowly.</li>
+<li data-i18n="s55"><b>Balance and movement</b>, such as tai chi or yoga, if you enjoy them.</li></ul>
+<p class="src" data-i18n="s56">Sources: Lawford et al. (2024); Bull et al. (2020), WHO guidelines; Kolasinski et al. (2020).</p>
+</section>
+<section class="topic" id="t6"><h2 data-i18n="s57">6. How to start</h2>
+<p data-i18n="s58">Start with a small amount that feels easy, then add a little each week. Pick a time of day and a place where exercise fits your routine. Writing down what you did helps you see progress.</p>
+<p data-i18n="s59">The benefit builds up over weeks, not days, so give it time. A physiotherapist can check your technique and adapt the exercises to you.</p>
+<p data-i18n="s60"><a class="btn" href="#plan">Go to your plan</a></p>
+</section>
+<section class="topic" id="t7"><h2 data-i18n="s61">7. Pain during exercise</h2>
+<p data-i18n="s62">Some knee pain during exercise is normal and is not a sign of harm. A rule of thumb many physiotherapists use:</p>
+<ul><li data-i18n="s63"><b>Mild pain</b> that settles by the next morning: you can keep going, and add a little next time.</li>
+<li data-i18n="s64"><b>Pain that is still worse the next morning</b>: keep the same amount next time.</li>
+<li data-i18n="s65"><b>Strong pain, or new swelling</b>: do less next time, and tell your physiotherapist if it keeps happening.</li></ul>
+<div class="warnbox"><b>Stop and see a doctor</b> if your knee becomes hot, red and very swollen, if it locks and cannot straighten, if it swells suddenly after a fall or twist, if your calf is painful, swollen and warm, or if you have night pain with weight loss or feel unwell.</div>
+<p class="small" data-i18n="s66">This rule of thumb is general guidance written for this project and has not yet been checked against a specific guideline. Your physiotherapist can adapt it to you.</p>
+</section>
+<section class="topic" id="t8"><h2 data-i18n="s67">8. Other ways to manage pain</h2>
+<p data-i18n="s68">Alongside exercise, guidelines mention several things that can help some people:</p>
+<ul><li data-i18n="s69">Heat or cold on the knee for short-term relief.</li>
+<li data-i18n="s70">Tai chi or yoga.</li>
+<li data-i18n="s71">Programmes that teach ways to cope with pain, such as cognitive behavioural therapy.</li>
+<li data-i18n="s72">A walking stick, or a knee brace, if a clinician recommends one.</li></ul>
+<p data-i18n="s73">Medicines, including creams and tablets, should be discussed with your doctor or pharmacist.</p>
+<p class="src" data-i18n="s74">Source: Kolasinski et al. (2020), ACR/Arthritis Foundation guideline.</p>
+</section>
+<section class="topic" id="t9"><h2 data-i18n="s75">9. Learn more</h2>
+<ul>
+<li data-i18n="s76"><a href="https://mykneeexercise.org.au">My Knee Exercise</a>: a free 6-month programme from the University of Melbourne. Our Learn section follows its list of topics.</li>
+<li data-i18n="s77"><a href="https://escape-pain.org">ESCAPE-pain</a>: an education and exercise programme for knee and hip pain from the UK.</li>
+<li data-i18n="s78"><a href="https://versusarthritis.org/about-arthritis/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-knees">Versus Arthritis</a>: knee exercises with videos.</li>
+</ul>
+</section>
 </div>
-
 <!-- PLAN -->
 <div class="page" id="page-plan">
-  <h1>Your knee and your plan</h1>
-  <p class="lead">Answer seven questions about your knee. Your answers choose a starting level, shown below. This is not a test for osteoarthritis.</p>
-  <div class="box">
-    <div class="qs">
-      <div class="q"><label for="age">Age</label><input type="number" id="age" min="40" max="90" value="62"></div>
-      <div class="q"><label for="pain">Knee pain when walking, last week: <b id="painV">4</b> out of 10</label><input type="range" id="pain" min="0" max="10" value="4"></div>
-      <div class="q"><label for="chair">Getting up from a chair</label><select id="chair"><option value="easy">Easy, without hands</option><option value="hands">I need my hands</option><option value="hard">Very hard</option></select></div>
-      <div class="q"><label for="stairs">Stairs</label><select id="stairs"><option value="easy">Easy</option><option value="rail">With the rail</option><option value="hard">Very hard or avoided</option></select></div>
-      <div class="q"><label for="walk">Walking 30 minutes in one go</label><select id="walk"><option value="yes">Yes</option><option value="no">No</option></select></div>
-      <div class="q"><label for="mins">Minutes of moderate activity per week</label><input type="number" id="mins" min="0" max="900" value="60"></div>
-      <div class="q"><label for="weeks">Weeks of regular knee exercise so far</label><select id="weeks"><option value="0">None yet</option><option value="2">1 to 2 weeks</option><option value="4">3 to 5 weeks</option><option value="8">6 weeks or more</option></select></div>
-    </div>
-    <div class="flags" style="margin-top:18px">
-      <div class="small">Warning signs. Tick any that apply.</div>
-      <label><input type="checkbox" class="fl" value="A hot, red, very swollen knee, with or without fever"> A hot, red, very swollen knee, with or without fever</label>
-      <label><input type="checkbox" class="fl" value="The knee locks and cannot straighten"> The knee locks and cannot straighten</label>
-      <label><input type="checkbox" class="fl" value="Sudden large swelling after a fall or twist"> Sudden large swelling after a fall or twist</label>
-      <label><input type="checkbox" class="fl" value="Calf pain, swelling and warmth"> Calf pain, swelling and warmth</label>
-      <label><input type="checkbox" class="fl" value="Night pain with weight loss or feeling unwell"> Night pain with weight loss or feeling unwell</label>
-    </div>
-    <p style="margin:18px 0 0"><button class="btn" id="go">Make my plan</button></p>
-  </div>
-  <h2 id="planH">Your plan</h2>
-  <div id="planOut"><p class="small">Answer the questions above and press "Make my plan".</p></div>
+<h1 data-i18n="s79">Your knee and your plan</h1>
+<p class="lead" data-i18n="s80">Answer seven questions about your knee. Your answers choose a starting level, shown below. This is not a test for osteoarthritis.</p>
+<div class="box">
+<div class="qs">
+<div class="q"><label data-i18n="s81" for="age">Age</label><input id="age" max="90" min="40" type="number" value="62"/></div>
+<div class="q"><label for="pain"><span data-i18n="s82">Knee pain when walking, last week:</span> <b id="painV">4</b> <span data-i18n="s83">out of 10</span></label><input id="pain" max="10" min="0" type="range" value="4"/></div>
+<div class="q"><label data-i18n="s84" for="chair">Getting up from a chair</label><select id="chair"><option data-i18n="s85" value="easy">Easy, without hands</option><option data-i18n="s86" value="hands">I need my hands</option><option data-i18n="s87" value="hard">Very hard</option></select></div>
+<div class="q"><label data-i18n="s88" for="stairs">Stairs</label><select id="stairs"><option data-i18n="s89" value="easy">Easy</option><option data-i18n="s90" value="rail">With the rail</option><option data-i18n="s91" value="hard">Very hard or avoided</option></select></div>
+<div class="q"><label data-i18n="s92" for="walk">Walking 30 minutes in one go</label><select id="walk"><option data-i18n="s93" value="yes">Yes</option><option data-i18n="s94" value="no">No</option></select></div>
+<div class="q"><label data-i18n="s95" for="mins">Minutes of moderate activity per week</label><input id="mins" max="900" min="0" type="number" value="60"/></div>
+<div class="q"><label data-i18n="s96" for="weeks">Weeks of regular knee exercise so far</label><select id="weeks"><option data-i18n="s97" value="0">None yet</option><option data-i18n="s98" value="2">1 to 2 weeks</option><option data-i18n="s99" value="4">3 to 5 weeks</option><option data-i18n="s100" value="8">6 weeks or more</option></select></div>
 </div>
-
+<div class="flags" style="margin-top:18px">
+<div class="small">Warning signs. Tick any that apply.</div>
+<label><input class="fl" type="checkbox" value="A hot, red, very swollen knee, with or without fever"/> <span data-i18n="s101">A hot, red, very swollen knee, with or without fever</span></label>
+<label><input class="fl" type="checkbox" value="The knee locks and cannot straighten"/> <span data-i18n="s102">The knee locks and cannot straighten</span></label>
+<label><input class="fl" type="checkbox" value="Sudden large swelling after a fall or twist"/> <span data-i18n="s103">Sudden large swelling after a fall or twist</span></label>
+<label><input class="fl" type="checkbox" value="Calf pain, swelling and warmth"/> <span data-i18n="s104">Calf pain, swelling and warmth</span></label>
+<label><input class="fl" type="checkbox" value="Night pain with weight loss or feeling unwell"/> <span data-i18n="s105">Night pain with weight loss or feeling unwell</span></label>
+</div>
+<p style="margin:18px 0 0"><button class="btn" data-i18n="s106" id="go">Make my plan</button></p>
+</div>
+<div class="printonly" id="printHead"></div>
+<h2 data-i18n="s107" id="planH">Your plan</h2>
+<div id="planOut"><p class="small" data-i18n="s108">Answer the questions above and press "Make my plan".</p></div>
+</div>
 <!-- WEEK -->
 <div class="page" id="page-week">
-  <h1>Your week</h1>
-  <p class="lead">Click a slot to add a strength session, a 30-minute walk or ride, or rest. Click again to change it. The total updates as you go.</p>
-  <div class="box"><div class="week" id="weekGrid"></div><div id="weekSum" style="margin-top:14px"></div></div>
-  <p class="small">Strength counted as 20 minutes. Target: 150 minutes of moderate activity a week (WHO), with strength on 2 to 3 non-consecutive days.</p>
+<h1 data-i18n="s109">Your week</h1>
+<p class="lead" data-i18n="s110">Click a slot to add a strength session, a 30-minute walk or ride, or rest. Click again to change it. The total updates as you go.</p>
+<div class="box"><div class="week" id="weekGrid"></div><div id="weekSum" style="margin-top:14px"></div></div>
+<p class="small" data-i18n="s111">Strength counted as 20 minutes. Target: 150 minutes of moderate activity a week (WHO), with strength on 2 to 3 non-consecutive days.</p>
 </div>
-
 <!-- PREDICT -->
 <div class="page" id="page-predict">
-  <h1>Predict your knee pain in two years</h1>
-  <p class="lead">Enter six things about yourself. A computer model that learned from 2,378 real people with knee osteoarthritis estimates how much your knee may hurt in two years, on a scale from 0 (no pain) to 20 (worst pain).</p>
-  <div class="pgrid">
-    <div>
-      <div class="qs" style="grid-template-columns:1fr 1fr">
-        <div class="q"><label for="mAge">Age (45 to 79)</label><input type="number" id="mAge" value="62" min="45" max="79"></div>
-        <div class="q"><label for="mSex">Sex</label><select id="mSex"><option>Female</option><option>Male</option></select></div>
-        <div class="q"><label for="mBmi">BMI (kg/m²)</label><input type="number" id="mBmi" value="29" min="17" max="48" step="0.1"></div>
-        <div class="q"><label for="mPain">WOMAC knee pain (0 to 20)</label><input type="number" id="mPain" value="4" min="0" max="20"></div>
-        <div class="q"><label for="mFun">WOMAC function (0 to 68)</label><input type="number" id="mFun" value="11" min="0" max="68"></div>
-        <div class="q"><label for="mAct">PASE activity score (0 to 400)</label><input type="number" id="mAct" value="157" min="0" max="530"></div>
-      </div>
-      <p class="small">WOMAC and PASE are standard questionnaires. Higher WOMAC scores mean more pain or difficulty; a higher PASE score means more active. A physiotherapist can score them with you. The starting values are the averages of the people in the data.</p>
-      <p><button class="btn" id="mGo">Predict</button></p>
-    </div>
-    <div class="out" id="mOut"><p class="small">Press "Predict" to see the estimate.</p></div>
-  </div>
-  <div class="warnbox"><b>This is not a diagnosis.</b> It describes what happened on average to people with a similar profile in a research study. It cannot say what will happen to one person, and it must not be used to decide on treatment without a clinician.</div>
-  <h2>How the model was built</h2>
-  <p><b>Data.</b> The Osteoarthritis Initiative is a US study of 4,796 adults aged 45 to 79, followed for several years. We kept the 2,679 people with knee osteoarthritis on X-ray, and used one knee per person. 2,378 of them had every input and their pain score two years later.</p>
-  <p><b>Model.</b> Linear regression: one formula that adds up the six inputs, each with its own weight. It learns from each person's first visit what their pain was two years later.</p>
-  <p><b>Fair test.</b> We split the people into five groups. Each group was predicted by a model trained only on the other four, so every prediction was for someone the model had never seen.</p>
-  <table><tr><th>Method</th><th>Average error (points out of 20)</th></tr>
-    <tr><td>Guess the average for everyone</td><td>2.79</td></tr>
-    <tr><td>Pain today only</td><td>2.01</td></tr>
-    <tr><td>All six inputs, linear regression (used here)</td><td>1.98</td></tr>
-    <tr><td>All six inputs, random forest</td><td>1.98</td></tr></table>
-  <p>65.6% of predictions were within 2 points of the real score, and 79.5% within 3 points. The random forest was no more accurate, so we kept the simpler model, which can be explained input by input.</p>
-  <h2>How reliable is it?</h2>
-  <p><b>How sure are we of the error?</b> Resampling the 2,378 people 2,000 times (bootstrap) puts the average error between 1.91 and 2.06 points (95% confidence interval). The gain over guessing the average is between 0.73 and 0.88 points.</p>
-  <p><b>Is it equally accurate for everyone?</b> No. The error is about 1.5 points for people with little pain today (0 to 4) but 2.8 points for 5 to 9 and 3.4 points for 10 or more. It is also a little larger for women (2.07) than men (1.86), and for higher BMI. So the estimate is least precise for the people with the most pain.</p>
-  <p><b>Are the estimates too high or too low?</b> Neither, on average. When people are grouped by their estimate, the average real pain in each group is close to the average estimate.</p>
-  <p><b>What it learned.</b> Today's pain carries almost all of the prediction. The activity score barely changed it. That does not mean exercise does not help: trials show that it does (see <a href="#t4">Exercise as treatment</a>). It means one activity questionnaire, in people who were not given a programme, says little about their future pain once today's pain is known.</p>
+<h1 data-i18n="s112">Predict your knee pain in two years</h1>
+<p class="lead" data-i18n="s113">Enter six things about yourself. A computer model that learned from 2,378 real people with knee osteoarthritis estimates how much your knee may hurt in two years, on a scale from 0 (no pain) to 20 (worst pain).</p>
+<div class="pgrid">
+<div>
+<div class="qs" style="grid-template-columns:1fr 1fr">
+<div class="q"><label data-i18n="s114" for="mAge">Age (45 to 79)</label><input id="mAge" max="79" min="45" type="number" value="62"/></div>
+<div class="q"><label data-i18n="s115" for="mSex">Sex</label><select id="mSex"><option data-i18n="s116" value="Female">Female</option><option data-i18n="s117" value="Male">Male</option></select></div>
+<div class="q"><label data-i18n="s118" for="mBmi">BMI (kg/m²)</label><input id="mBmi" max="48" min="17" step="0.1" type="number" value="29"/></div>
+<div class="q"><label data-i18n="s119" for="mPain">WOMAC knee pain (0 to 20)</label><input id="mPain" max="20" min="0" type="number" value="4"/></div>
+<div class="q"><label data-i18n="s120" for="mFun">WOMAC function (0 to 68)</label><input id="mFun" max="68" min="0" type="number" value="11"/></div>
+<div class="q"><label data-i18n="s121" for="mAct">PASE activity score (0 to 400)</label><input id="mAct" max="530" min="0" type="number" value="157"/></div>
 </div>
-
+<p class="small" data-i18n="s122">WOMAC and PASE are standard questionnaires. Higher WOMAC scores mean more pain or difficulty; a higher PASE score means more active. A physiotherapist can score them with you. The starting values are the averages of the people in the data.</p>
+<p><button class="btn" data-i18n="s123" id="mGo">Predict</button></p>
+</div>
+<div class="out" id="mOut"><p class="small" data-i18n="s124">Press "Predict" to see the estimate.</p></div>
+</div>
+<div class="warnbox"><b>This is not a diagnosis.</b> It describes what happened on average to people with a similar profile in a research study. It cannot say what will happen to one person, and it must not be used to decide on treatment without a clinician.</div>
+<h2 data-i18n="s125">How the model was built</h2>
+<p data-i18n="s126"><b>Data.</b> The Osteoarthritis Initiative is a US study of 4,796 adults aged 45 to 79, followed for several years. We kept the 2,679 people with knee osteoarthritis on X-ray, and used one knee per person. 2,378 of them had every input and their pain score two years later.</p>
+<p data-i18n="s127"><b>Model.</b> Linear regression: one formula that adds up the six inputs, each with its own weight. It learns from each person's first visit what their pain was two years later.</p>
+<p data-i18n="s128"><b>Fair test.</b> We split the people into five groups. Each group was predicted by a model trained only on the other four, so every prediction was for someone the model had never seen.</p>
+<table><tr><th data-i18n="s129">Method</th><th data-i18n="s130">Average error (points out of 20)</th></tr>
+<tr><td data-i18n="s131">Guess the average for everyone</td><td>2.79</td></tr>
+<tr><td data-i18n="s132">Pain today only</td><td>2.01</td></tr>
+<tr><td data-i18n="s133">All six inputs, linear regression (used here)</td><td>1.98</td></tr>
+<tr><td data-i18n="s134">All six inputs, random forest</td><td>1.98</td></tr></table>
+<p data-i18n="s135">65.6% of predictions were within 2 points of the real score, and 79.5% within 3 points. The random forest was no more accurate, so we kept the simpler model, which can be explained input by input.</p>
+<h2 data-i18n="s136">How reliable is it?</h2>
+<p data-i18n="s137"><b>How sure are we of the error?</b> Resampling the 2,378 people 2,000 times (bootstrap) puts the average error between 1.91 and 2.06 points (95% confidence interval). The gain over guessing the average is between 0.73 and 0.88 points.</p>
+<p data-i18n="s138"><b>Is it equally accurate for everyone?</b> No. The error is about 1.5 points for people with little pain today (0 to 4) but 2.8 points for 5 to 9 and 3.4 points for 10 or more. It is also a little larger for women (2.07) than men (1.86), and for higher BMI. So the estimate is least precise for the people with the most pain.</p>
+<p data-i18n="s139"><b>Are the estimates too high or too low?</b> Neither, on average. When people are grouped by their estimate, the average real pain in each group is close to the average estimate.</p>
+<div class="figs">
+<figure><img alt="Average error of four methods: guessing the average 2.79 points, pain today only 2.01, all six inputs 1.98 with linear regression and with random forest." data-i18n-alt="alt1" src="model_comparison.png"/><figcaption data-i18n="s140">Average error of each method on people the model never saw. Lower is better.</figcaption></figure>
+<figure><img alt="Mean predicted pain against mean real pain in ten groups; the points lie close to the line of perfect match." data-i18n-alt="alt2" src="calibration.png"/><figcaption data-i18n="s141">People grouped into tenths by their estimate. Points on the dashed line mean the estimate matched reality on average.</figcaption></figure>
+<figure><img alt="Average error by sex, age, pain today and BMI; the error is largest for people with pain today of 10 or more, at 3.37 points." data-i18n-alt="alt3" src="error_by_group.png"/><figcaption data-i18n="s142">Average error by group. The red line is the error for everyone (1.98).</figcaption></figure>
+</div>
+<p data-i18n="s143"><b>What it learned.</b> Today's pain carries almost all of the prediction. The activity score barely changed it. That does not mean exercise does not help: trials show that it does (see <a href="#t4">Exercise as treatment</a>). It means one activity questionnaire, in people who were not given a programme, says little about their future pain once today's pain is known.</p>
+</div>
 <!-- ABOUT -->
 <div class="page" id="page-about">
-  <h1>About this site</h1>
-  <p class="lead">A student project for the module "AI in Medicine, Physical Activity, Exercise and Health", M1 PAEH, Université Paris-Saclay.</p>
-  <h2>What it can and cannot do</h2>
-  <ul>
-    <li>It gives general, educational information about exercise for knee osteoarthritis. It does not diagnose anything and is not a medical device.</li>
-    <li>The exercise levels and doses in "Your plan" are general examples written for this project and still need checking against clinical guidelines.</li>
-    <li>The prediction model learned from US adults aged 45 to 79 with knee osteoarthritis on X-ray, and may not fit other people. It shows what tended to happen, not what would happen if you changed something. Activity was measured by a questionnaire score, not by minutes or a device. It was tested only on people from the same study.</li>
-    <li>Nothing you type leaves your browser.</li>
-  </ul>
-  <h2>How AI was used</h2>
-  <p>The prediction model is machine learning (linear regression) trained on the Osteoarthritis Initiative. It runs in your browser as a formula, and no participant data is stored on the site. AI tools used to build the site: Claude Opus 5.5, Claude Fable 5.2.</p>
-  <h2>References</h2>
-  <div class="refs">
-    <p>Bannuru, R. R., Osani, M. C., Vaysbrot, E. E., Arden, N. K., Bennell, K., Bierma-Zeinstra, S. M. A., Kraus, V. B., Lohmander, L. S., Abbott, J. H., Bhandari, M., Blanco, F. J., Espinosa, R., Haugen, I. K., Lin, J., Mandl, L. A., Moilanen, E., Nakamura, N., Snyder-Mackler, L., Trojian, T., ... McAlindon, T. E. (2019). OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. <i>Osteoarthritis and Cartilage, 27</i>(11), 1578-1589. <a href="https://doi.org/10.1016/j.joca.2019.06.011">https://doi.org/10.1016/j.joca.2019.06.011</a></p>
-    <p>Bull, F. C., Al-Ansari, S. S., Biddle, S., Borodulin, K., Buman, M. P., Cardon, G., Carty, C., Chaput, J.-P., Chastin, S., Chou, R., Dempsey, P. C., DiPietro, L., Ekelund, U., Firth, J., Friedenreich, C. M., Garcia, L., Gichu, M., Jago, R., Katzmarzyk, P. T., ... Willumsen, J. F. (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <i>British Journal of Sports Medicine, 54</i>(24), 1451-1462. <a href="https://doi.org/10.1136/bjsports-2020-102955">https://doi.org/10.1136/bjsports-2020-102955</a></p>
-    <p>Kolasinski, S. L., Neogi, T., Hochberg, M. C., Oatis, C., Guyatt, G., Block, J., Callahan, L., Copenhaver, C., Dodge, C., Felson, D., Gellar, K., Harvey, W. F., Hawker, G., Herzig, E., Kwoh, C. K., Nelson, A. E., Samuels, J., Scanzello, C., White, D., ... Reston, J. (2020). 2019 American College of Rheumatology/Arthritis Foundation guideline for the management of osteoarthritis of the hand, hip, and knee. <i>Arthritis Care &amp; Research, 72</i>(2), 149-162. <a href="https://doi.org/10.1002/acr.24131">https://doi.org/10.1002/acr.24131</a></p>
-    <p>Lawford, B. J., Hall, M., Hinman, R. S., Van der Esch, M., Harmer, A. R., Spiers, L., Kimp, A., Dell'Isola, A., &amp; Bennell, K. L. (2024). Exercise for osteoarthritis of the knee. <i>Cochrane Database of Systematic Reviews, 12</i>(12), CD004376. <a href="https://doi.org/10.1002/14651858.CD004376.pub4">https://doi.org/10.1002/14651858.CD004376.pub4</a></p>
-    <p>Lester, G. (2012). The Osteoarthritis Initiative: A NIH public-private partnership. <i>HSS Journal, 8</i>(1), 62-63. <a href="https://doi.org/10.1007/s11420-011-9235-y">https://doi.org/10.1007/s11420-011-9235-y</a></p>
-    <p>National Institute of Arthritis and Musculoskeletal and Skin Diseases. (n.d.). <i>Osteoarthritis Initiative</i> (NDA Collection 2343) [Data set]. NIMH Data Archive. <a href="https://doi.org/10.15154/64dx-3822">https://doi.org/10.15154/64dx-3822</a></p>
-    <p>Skou, S. T., &amp; Roos, E. M. (2017). Good Life with osteoArthritis in Denmark (GLA:D™): Evidence-based education and supervised neuromuscular exercise delivered by certified physiotherapists nationwide. <i>BMC Musculoskeletal Disorders, 18</i>, Article 72. <a href="https://doi.org/10.1186/s12891-017-1439-y">https://doi.org/10.1186/s12891-017-1439-y</a></p>
-  </div>
-  <h2>Data acknowledgment</h2>
-  <p class="small">Data used in this project were obtained from the Osteoarthritis Initiative (OAI) database. The OAI is a public-private partnership comprised of five contracts (N01-AR-2-2258; N01-AR-2-2259; N01-AR-2-2260; N01-AR-2-2261; N01-AR-2-2262) funded by the National Institutes of Health, a branch of the Department of Health and Human Services, and conducted by the OAI Study Investigators. Private funding partners include Merck Research Laboratories; Novartis Pharmaceuticals Corporation, GlaxoSmithKline; and Pfizer, Inc. The results are the sole opinion of the authors and not of the NIH or the other funding partners.</p>
+<h1 data-i18n="s144">About this site</h1>
+<p class="lead" data-i18n="s145">A student project for the module "AI in Medicine, Physical Activity, Exercise and Health", M1 PAEH, Université Paris-Saclay.</p>
+<h2 data-i18n="s146">What it can and cannot do</h2>
+<ul>
+<li data-i18n="s147">It gives general, educational information about exercise for knee osteoarthritis. It does not diagnose anything and is not a medical device.</li>
+<li data-i18n="s148">The exercise levels and doses in "Your plan" are general examples written for this project and still need checking against clinical guidelines.</li>
+<li data-i18n="s149">The prediction model learned from US adults aged 45 to 79 with knee osteoarthritis on X-ray, and may not fit other people. It shows what tended to happen, not what would happen if you changed something. Activity was measured by a questionnaire score, not by minutes or a device. It was tested only on people from the same study.</li>
+<li data-i18n="s150">Nothing you type leaves your browser.</li>
+</ul>
+<h2 data-i18n="s151">How AI was used</h2>
+<p data-i18n="s152">The prediction model is machine learning (linear regression) trained on the Osteoarthritis Initiative. It runs in your browser as a formula, and no participant data is stored on the site. AI tools used to build the site: Claude Opus 5.5, Claude Fable 5.2.</p>
+<h2 data-i18n="s153">References</h2>
+<div class="refs">
+<p>Bannuru, R. R., Osani, M. C., Vaysbrot, E. E., Arden, N. K., Bennell, K., Bierma-Zeinstra, S. M. A., Kraus, V. B., Lohmander, L. S., Abbott, J. H., Bhandari, M., Blanco, F. J., Espinosa, R., Haugen, I. K., Lin, J., Mandl, L. A., Moilanen, E., Nakamura, N., Snyder-Mackler, L., Trojian, T., ... McAlindon, T. E. (2019). OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. <i>Osteoarthritis and Cartilage, 27</i>(11), 1578-1589. <a href="https://doi.org/10.1016/j.joca.2019.06.011">https://doi.org/10.1016/j.joca.2019.06.011</a></p>
+<p>Bull, F. C., Al-Ansari, S. S., Biddle, S., Borodulin, K., Buman, M. P., Cardon, G., Carty, C., Chaput, J.-P., Chastin, S., Chou, R., Dempsey, P. C., DiPietro, L., Ekelund, U., Firth, J., Friedenreich, C. M., Garcia, L., Gichu, M., Jago, R., Katzmarzyk, P. T., ... Willumsen, J. F. (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <i>British Journal of Sports Medicine, 54</i>(24), 1451-1462. <a href="https://doi.org/10.1136/bjsports-2020-102955">https://doi.org/10.1136/bjsports-2020-102955</a></p>
+<p>Kolasinski, S. L., Neogi, T., Hochberg, M. C., Oatis, C., Guyatt, G., Block, J., Callahan, L., Copenhaver, C., Dodge, C., Felson, D., Gellar, K., Harvey, W. F., Hawker, G., Herzig, E., Kwoh, C. K., Nelson, A. E., Samuels, J., Scanzello, C., White, D., ... Reston, J. (2020). 2019 American College of Rheumatology/Arthritis Foundation guideline for the management of osteoarthritis of the hand, hip, and knee. <i>Arthritis Care &amp; Research, 72</i>(2), 149-162. <a href="https://doi.org/10.1002/acr.24131">https://doi.org/10.1002/acr.24131</a></p>
+<p>Lawford, B. J., Hall, M., Hinman, R. S., Van der Esch, M., Harmer, A. R., Spiers, L., Kimp, A., Dell'Isola, A., &amp; Bennell, K. L. (2024). Exercise for osteoarthritis of the knee. <i>Cochrane Database of Systematic Reviews, 12</i>(12), CD004376. <a href="https://doi.org/10.1002/14651858.CD004376.pub4">https://doi.org/10.1002/14651858.CD004376.pub4</a></p>
+<p>Lester, G. (2012). The Osteoarthritis Initiative: A NIH public-private partnership. <i>HSS Journal, 8</i>(1), 62-63. <a href="https://doi.org/10.1007/s11420-011-9235-y">https://doi.org/10.1007/s11420-011-9235-y</a></p>
+<p>National Institute of Arthritis and Musculoskeletal and Skin Diseases. (n.d.). <i>Osteoarthritis Initiative</i> (NDA Collection 2343) [Data set]. NIMH Data Archive. <a href="https://doi.org/10.15154/64dx-3822">https://doi.org/10.15154/64dx-3822</a></p>
+<p>Skou, S. T., &amp; Roos, E. M. (2017). Good Life with osteoArthritis in Denmark (GLA:D™): Evidence-based education and supervised neuromuscular exercise delivered by certified physiotherapists nationwide. <i>BMC Musculoskeletal Disorders, 18</i>, Article 72. <a href="https://doi.org/10.1186/s12891-017-1439-y">https://doi.org/10.1186/s12891-017-1439-y</a></p>
 </div>
-
+<h2 data-i18n="s154">Data acknowledgment</h2>
+<p class="small">Data used in this project were obtained from the Osteoarthritis Initiative (OAI) database. The OAI is a public-private partnership comprised of five contracts (N01-AR-2-2258; N01-AR-2-2259; N01-AR-2-2260; N01-AR-2-2261; N01-AR-2-2262) funded by the National Institutes of Health, a branch of the Department of Health and Human Services, and conducted by the OAI Study Investigators. Private funding partners include Merck Research Laboratories; Novartis Pharmaceuticals Corporation, GlaxoSmithKline; and Pfizer, Inc. The results are the sole opinion of the authors and not of the NIH or the other funding partners.</p>
+</div>
 </main>
-<footer>Move the Knee. Student project, M1 PAEH, Université Paris-Saclay. For education only.</footer>
-
+<footer data-i18n="foot">Move the Knee. Student project, M1 PAEH, Université Paris-Saclay. For education only.</footer>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
