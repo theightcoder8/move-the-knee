@@ -98,9 +98,9 @@ s136:"Quelle est sa fiabilité?",
 s137:"<b>Quelle est la certitude sur l'erreur?</b> En rééchantillonnant les 2 378 personnes 2 000 fois (bootstrap), l'erreur moyenne se situe entre 1,91 et 2,06 points (intervalle de confiance à 95 %). Le gain par rapport à la moyenne se situe entre 0,73 et 0,88 point.",
 s138:"<b>Est-il aussi précis pour tout le monde?</b> Non. L'erreur est d'environ 1,5 point pour les personnes qui ont peu mal aujourd'hui (0 à 4), mais de 2,8 points pour 5 à 9 et de 3,4 points pour 10 ou plus. Elle est aussi un peu plus grande pour les femmes (2,07) que pour les hommes (1,86), et pour un IMC plus élevé. L'estimation est donc la moins précise pour les personnes qui ont le plus mal.",
 s139:"<b>Les estimations sont-elles trop hautes ou trop basses?</b> Ni l'un ni l'autre, en moyenne. Quand on regroupe les personnes selon leur estimation, la douleur réelle moyenne de chaque groupe est proche de l'estimation moyenne.",
-s140:"Erreur moyenne de chaque méthode sur des personnes que le modèle n'avait jamais vues. Plus c'est bas, mieux c'est. (Figure en anglais.)",
-s141:"Personnes regroupées en dixièmes selon leur estimation. Des points sur la ligne pointillée signifient que l'estimation correspondait à la réalité en moyenne. (Figure en anglais.)",
-s142:"Erreur moyenne par groupe. La ligne rouge est l'erreur pour tout le monde (1,98). (Figure en anglais.)",
+s140:"Erreur moyenne de chaque méthode sur des personnes que le modèle n'avait jamais vues. Plus c'est bas, mieux c'est.",
+s141:"Personnes regroupées en dixièmes selon leur estimation. Des points sur la ligne pointillée signifient que l'estimation correspondait à la réalité en moyenne.",
+s142:"Erreur moyenne par groupe. La ligne rouge est l'erreur pour tout le monde (1,98).",
 s143:"<b>Ce qu'il a appris.</b> La douleur actuelle porte presque toute la prédiction. Le score d'activité ne l'a presque pas changée. Cela ne veut pas dire que l'exercice n'aide pas: les essais montrent qu'il aide (voir <a href=\"#t4\">L'exercice comme traitement</a>). Cela veut dire qu'un seul questionnaire d'activité, chez des personnes à qui on n'a pas donné de programme, dit peu de chose sur leur douleur future une fois la douleur actuelle connue.",
 s144:"À propos de ce site",
 s145:"Projet étudiant pour le module «AI in Medicine, Physical Activity, Exercise and Health», M1 PAEH, Université Paris-Saclay.",
@@ -110,8 +110,11 @@ s148:"Les niveaux et les doses d'exercice de «Votre programme» sont des exempl
 s149:"Le modèle de prédiction a appris à partir d'adultes américains de 45 à 79 ans ayant une arthrose du genou visible à la radio, et peut ne pas convenir à d'autres personnes. Il montre ce qui s'est passé en général, pas ce qui se passerait si vous changiez quelque chose. L'activité a été mesurée par un score de questionnaire, pas en minutes ni par un appareil. Il n'a été testé que sur des personnes de la même étude.",
 s150:"Rien de ce que vous saisissez ne quitte votre navigateur.",
 s151:"Utilisation de l'IA",
-s152:"Le modèle de prédiction est de l'apprentissage automatique (régression linéaire) entraîné sur l'Osteoarthritis Initiative. Il fonctionne dans votre navigateur sous forme de formule, et aucune donnée de participant n'est stockée sur le site. Outils d'IA utilisés pour créer le site: Claude Opus 5.5, Claude Fable 5.2.",
+s152:"Le modèle de prédiction est de l'apprentissage automatique (régression linéaire) entraîné sur l'Osteoarthritis Initiative. Il fonctionne dans votre navigateur sous forme de formule, et aucune donnée de participant n'est stockée sur le site. Outils d'IA utilisés pour créer le site: Claude Opus 5.5, Claude Opus 5.6, Claude Fable 5.2.",
 s153:"Références",s154:"Remerciements pour les données (texte officiel en anglais)",
+w1:"<b>Arrêtez et consultez un médecin</b> si votre genou devient chaud, rouge et très gonflé, s'il se bloque et ne peut plus se tendre, s'il gonfle soudainement après une chute ou une torsion, si votre mollet est douloureux, gonflé et chaud, ou si vous avez des douleurs la nuit avec une perte de poids ou une sensation d'être malade.",
+w2:"Signes d'alerte. Cochez ceux qui vous concernent.",
+w3:"<b>Ceci n'est pas un diagnostic.</b> L'estimation décrit ce qui s'est passé en moyenne chez des personnes au profil similaire dans une étude. Elle ne peut pas dire ce qui arrivera à une personne en particulier, et elle ne doit pas servir à choisir un traitement sans un professionnel de santé.",
 foot:"Move the Knee. Projet étudiant, M1 PAEH, Université Paris-Saclay. À but éducatif uniquement.",
 alt1:"Erreur moyenne de quatre méthodes: donner la moyenne 2,79 points, douleur actuelle seulement 2,01, les six informations 1,98 avec la régression linéaire et avec la forêt aléatoire.",
 alt2:"Douleur prédite moyenne contre douleur réelle moyenne dans dix groupes; les points sont proches de la ligne de correspondance parfaite.",
@@ -189,6 +192,7 @@ var TR={
 "today":"aujourd'hui","in 2 years":"dans 2 ans",
 "Pain scale from 0 to 20 showing today and the estimate in two years":"Échelle de douleur de 0 à 20 montrant aujourd'hui et l'estimation dans deux ans"
 };
+var X=window.I18N_EXTRA||{};for(var xk in X.FR||{})FR[xk]=X.FR[xk];for(xk in X.TR||{})TR[xk]=X.TR[xk];
 var lang="en";
 try{var saved=localStorage.getItem("mtk_lang");if(saved==="fr"||saved==="en")lang=saved;}catch(e){}
 window.LANG=function(){return lang;};

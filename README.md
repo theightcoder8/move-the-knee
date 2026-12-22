@@ -10,15 +10,28 @@ Course project, M1 PAEH, Université Paris-Saclay. Module: AI in Medicine, Physi
 
 ## Files
 
-- `index.html`, `style.css`, `app.js`: the website. It runs in the browser and reads the model from `model.json`.
-- `i18n.js`: English / French switch (button in the top bar; the choice is remembered in the browser).
-- `oai_data.py`: loads the OAI files and builds the analysis table (shared by the two scripts below).
+Website (runs in the browser, no server needed):
+
+- `index.html`: the six pages and their text.
+- `base.css`, `theme.css`: layout, and colours and type.
+- `scene.js`: the 3D camera flight through the knee (three.js).
+- `app.js`: the exercise plan, the week calendar and the prediction. It reads the model from `model.json`.
+- `moves.js`: the moving exercise figures.
+- `charts.js`: the evaluation charts on the Predict page.
+- `i18n.js`, `extra.js`: English and French.
+- `vendor/`: three.js (MIT licence) and the 3D knee surfaces.
+
+Prediction model:
+
+- `oai_data.py`: loads the OAI files and builds the analysis table.
 - `train_model.py`: trains and tests the model, and writes `model.json`.
-- `evaluate_model.py`: checks how reliable the model is (confidence interval, error by group, calibration) and writes `evaluation.json`.
-- `make_figures.py`: draws the three figures shown on the Predict page from `model.json` and `evaluation.json` (no OAI data needed).
-- `tests/test_model.py`: checks that the website's built-in copy of the model matches `model.json` and that the model beats the baseline. Run `python tests/test_model.py`.
-- `model.json`: the trained model (one formula, no participant data).
-- `evaluation.json`, `model_comparison.png`, `calibration.png`, `error_by_group.png`: evaluation results.
+- `evaluate_model.py`: confidence interval, error by group and calibration, written to `evaluation.json`.
+- `make_figures.py`: draws the three evaluation figures as PNG files (no OAI data needed).
+- `tests/test_model.py`: checks that the website's built-in copy of the model matches `model.json` and that the model beats the baseline.
+
+3D knee:
+
+- `model3d/knee.c`, `model3d/make_meshes.py`: the shape of the knee written as code, and the script that turns it into surfaces. It is a simplified model for education, not a scan of a real person.
 
 ## The model
 

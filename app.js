@@ -4,23 +4,23 @@ var $=function(i){return document.getElementById(i);};
 /* plan */
 var STAGES=[
  {name:"Start",sub:"Weeks 1 to 2: learn the movements",
-  ex:[["Sit to stand from a chair","2 sets of 8, use hands if needed","Thigh and hip strength for daily life"],
-      ["Straight leg raise, lying","2 sets of 10 each leg","Front thigh muscle without bending the knee"],
-      ["Heel raises holding a table","2 sets of 10","Calf strength and balance"],
-      ["Knee bend and straighten, sitting","2 sets of 15","Keeps the joint moving"],
-      ["Walking at a comfortable pace","10 to 15 min, most days","Starts your weekly activity"]]},
+  ex:[["Sit to stand from a chair","2 sets of 8, use hands if needed","Thigh and hip strength for daily life","sit"],
+      ["Straight leg raise, lying","2 sets of 10 each leg","Front thigh muscle without bending the knee","slr"],
+      ["Heel raises holding a table","2 sets of 10","Calf strength and balance","heel"],
+      ["Knee bend and straighten, sitting","2 sets of 15","Keeps the joint moving","kneebend"],
+      ["Walking at a comfortable pace","10 to 15 min, most days","Starts your weekly activity","walk"]]},
  {name:"Build",sub:"Weeks 3 to 6: more load",
-  ex:[["Sit to stand without hands","3 sets of 10, lower chair over time","Stronger thighs, easier stairs"],
-      ["Step-ups on a low step","3 sets of 8 each leg","Stairs and balance"],
-      ["Mini squats with support","3 sets of 10","Strength through a bigger range"],
-      ["Balance on one leg","3 x 20 to 30 s each leg","Knee control"],
-      ["Brisk walking or cycling","20 to 30 min, 4 to 5 days","Toward 150 min a week"]]},
+  ex:[["Sit to stand without hands","3 sets of 10, lower chair over time","Stronger thighs, easier stairs","sitno"],
+      ["Step-ups on a low step","3 sets of 8 each leg","Stairs and balance","step"],
+      ["Mini squats with support","3 sets of 10","Strength through a bigger range","squat"],
+      ["Balance on one leg","3 x 20 to 30 s each leg","Knee control","balance"],
+      ["Brisk walking or cycling","20 to 30 min, 4 to 5 days","Toward 150 min a week","brisk"]]},
  {name:"Keep going",sub:"Week 7 onward: make it a habit",
-  ex:[["Squats or leg press with added weight","3 sets of 8 to 12","Keeps strength rising"],
-      ["Higher step-ups or lunges","3 sets of 8 each leg","Stairs and slopes"],
-      ["Balance on an unstable surface","3 x 30 s each leg","Knee control"],
-      ["Brisk walking, cycling or swimming","150 min a week or more","WHO activity target"],
-      ["Group class or club activity","Once a week or more","Helps you keep going"]]}
+  ex:[["Squats or leg press with added weight","3 sets of 8 to 12","Keeps strength rising","weight"],
+      ["Higher step-ups or lunges","3 sets of 8 each leg","Stairs and slopes","stephigh"],
+      ["Balance on an unstable surface","3 x 30 s each leg","Knee control","cushion"],
+      ["Brisk walking, cycling or swimming","150 min a week or more","WHO activity target","brisk"],
+      ["Group class or club activity","Once a week or more","Helps you keep going","group"]]}
 ];
 function stageOf(a){if(a.weeks<3||a.pain>=7||a.chair==="hard")return 0;if(a.weeks<6||a.walk==="no"||a.stairs==="hard")return 1;return 2;}
 function read(){return {pain:+$("pain").value,chair:$("chair").value,stairs:$("stairs").value,walk:$("walk").value,mins:Math.max(0,+$("mins").value||0),weeks:+$("weeks").value};}
@@ -38,13 +38,13 @@ function renderPlan(a,s,v){
   if(s===0){if(a.weeks<3)why.push(T("you have done fewer than 3 weeks of regular exercise"));if(a.pain>=7)why.push(T("walking pain is 7 out of 10 or more"));if(a.chair==="hard")why.push(T("getting up from a chair is very hard"));}
   if(s===1){if(a.weeks<6)why.push(T("you have done fewer than 6 weeks of regular exercise"));if(a.walk==="no")why.push(T("30 minutes of walking is not yet possible"));if(a.stairs==="hard")why.push(T("stairs are very hard"));}
   if(why.length&&v===s)h+='<p class="small">'+T("Why: {0}.",why.join(", "))+'</p>';
-  h+='<table><tr><th>'+T("Exercise")+'</th><th>'+T("How much")+'</th><th>'+T("What it is for")+'</th></tr>'+S.ex.map(function(e){return '<tr><td>'+T(e[0])+'</td><td>'+T(e[1])+'</td><td class="small">'+T(e[2])+'</td></tr>';}).join("")+'</table>';
+  h+='<ul class="moves">'+S.ex.map(function(e){return '<li><div class="mv" data-move="'+e[3]+'" aria-hidden="true"></div><h3>'+T(e[0])+'</h3><p class="much">'+T(e[1])+'</p><p class="small">'+T(e[2])+'</p></li>';}).join("")+'</ul>';
   h+='<p class="small">'+T("Strength exercises 2 to 3 times a week, with a rest day in between. These are general examples: show them to your physiotherapist before you start.")+'</p>';
   h+='<p><button type="button" class="btn printbtn" id="printPlan">'+T("Print my plan")+'</button></p>';
   var pct=Math.min(100,a.mins/300*100);
   h+='<h3>'+T("Your weekly activity")+'</h3><div class="bar"><i style="width:'+pct+'%"></i><u style="left:50%"></u></div><div class="small">'+T("{0} minutes a week. The red line is 150 minutes, the WHO target for adults.",a.mins)+'</div>';
   if(a.mins<150)h+='<p>'+T("Build up slowly: add about {0} minutes per active day over the coming weeks, not all at once.",Math.min(30,Math.ceil((150-a.mins)/5/5)*5))+' <a href="#week">'+T("Plan your week")+'</a>.</p>';
-  out.innerHTML=h;
+  out.innerHTML=h;if(window.MOVES)MOVES.mount(out);
   out.querySelectorAll(".stg").forEach(function(b){b.onclick=function(){renderPlan(a,s,+b.dataset.i);};});
   $("printPlan").onclick=function(){
     $("printHead").innerHTML='<h1>'+T("My knee exercise plan")+'</h1><p>'+T("Level {0}: {1} ({2}). Printed {3} from Move the Knee. General example for education only: discuss it with your physiotherapist.",v+1,T(S.name),T(S.sub),new Date().toLocaleDateString(LANG()==="fr"?"fr-FR":"en-GB"))+'</p>';
@@ -61,7 +61,7 @@ var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],LAST=null,ROWS=["Morning","
 var WK={"0-0":"str","1-1":"walk","0-3":"str","1-5":"walk"};
 function drawWeek(){
   var h='<div></div>'+DAYS.map(function(d){return '<div><b>'+T(d)+'</b></div>';}).join("");
-  ROWS.forEach(function(r,ri){h+='<div style="text-align:left">'+T(r)+'</div>';DAYS.forEach(function(d,di){var k=ri+"-"+di,v=WK[k]||"";h+='<div class="cell '+v+'" data-k="'+k+'">'+(LBL[v]?T(LBL[v]):'')+'</div>';});});
+  ROWS.forEach(function(r,ri){h+='<div style="text-align:left">'+T(r)+'</div>';DAYS.forEach(function(d,di){var k=ri+"-"+di,v=WK[k]||"";h+='<button type="button" class="cell '+v+'" data-k="'+k+'" aria-label="'+T(d)+', '+T(r)+': '+(LBL[v]?T(LBL[v]):T("empty"))+'">'+(LBL[v]?T(LBL[v]):'')+'</button>';});});
   $("weekGrid").innerHTML=h;
   var str=0,walk=0,strDays=[];Object.keys(WK).forEach(function(k){if(WK[k]==="str"){str++;strDays.push(+k.split("-")[1]);}if(WK[k]==="walk")walk++;});
   var mins=walk*30+str*20;strDays.sort();var back=false;for(var i=1;i<strDays.length;i++)if(strDays[i]-strDays[i-1]<=1)back=true;
@@ -71,7 +71,7 @@ function drawWeek(){
   $("weekSum").innerHTML='<div class="bar"><i style="width:'+Math.min(100,mins/300*100)+'%"></i><u style="left:50%"></u></div>'+msg.map(function(m){return '<div>'+m+'</div>';}).join("");
   window.__week={mins:mins,str:str,back:back};
 }
-$("weekGrid").onclick=function(e){var c=e.target.closest(".cell");if(!c)return;var k=c.dataset.k,v=WK[k]||"";WK[k]=CYC[(CYC.indexOf(v)+1)%CYC.length];drawWeek();};
+$("weekGrid").onclick=function(e){var c=e.target.closest(".cell");if(!c)return;var k=c.dataset.k,v=WK[k]||"";WK[k]=CYC[(CYC.indexOf(v)+1)%CYC.length];drawWeek();$("weekGrid").querySelector('[data-k="'+k+'"]').focus();};
 drawWeek();
 
 /* prediction model: linear regression trained on OAI data (train_model.py, model.json) */
@@ -87,11 +87,11 @@ function useModel(j){
 if(window.fetch){fetch("model.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(useModel).catch(function(){});}
 function scaleSvg(today,pr,lo,hi){
   var W=320,L=14,R=306,X=function(v){return L+(R-L)*v/20;},s='';
-  s+='<line x1="'+L+'" y1="34" x2="'+R+'" y2="34" stroke="#c6cfd4" stroke-width="2"/>';
-  for(var t=0;t<=20;t+=5)s+='<line x1="'+X(t)+'" y1="30" x2="'+X(t)+'" y2="38" stroke="#9aa5ab"/><text x="'+X(t)+'" y="52" font-size="10" text-anchor="middle" fill="#5a646b">'+t+'</text>';
-  s+='<rect x="'+X(lo)+'" y="27" width="'+Math.max(2,X(hi)-X(lo))+'" height="14" rx="7" fill="#1f6f6a" opacity=".18"/>';
-  s+='<path d="M'+X(today)+' 22 l-5 -8 h10 z" fill="#a33a1f"/><text x="'+X(today)+'" y="10" font-size="10" text-anchor="middle" fill="#a33a1f">'+T("today")+'</text>';
-  s+='<circle cx="'+X(pr)+'" cy="34" r="6" fill="#1f6f6a"/><text x="'+X(pr)+'" y="66" font-size="10" text-anchor="middle" fill="#1f6f6a">'+T("in 2 years")+'</text>';
+  s+='<line x1="'+L+'" y1="34" x2="'+R+'" y2="34" style="stroke:var(--line)" stroke-width="2"/>';
+  for(var t=0;t<=20;t+=5)s+='<line x1="'+X(t)+'" y1="30" x2="'+X(t)+'" y2="38" style="stroke:var(--mut)"/><text x="'+X(t)+'" y="52" font-size="10" text-anchor="middle" style="fill:var(--mut)">'+t+'</text>';
+  s+='<rect x="'+X(lo)+'" y="27" width="'+Math.max(2,X(hi)-X(lo))+'" height="14" rx="7" style="fill:var(--acc)" opacity=".18"/>';
+  s+='<path d="M'+X(today)+' 22 l-5 -8 h10 z" style="fill:var(--warn)"/><text x="'+X(today)+'" y="10" font-size="10" text-anchor="middle" style="fill:var(--warn)">'+T("today")+'</text>';
+  s+='<circle cx="'+X(pr)+'" cy="34" r="6" style="fill:var(--acc)"/><text x="'+X(pr)+'" y="66" font-size="10" text-anchor="middle" style="fill:var(--acc)">'+T("in 2 years")+'</text>';
   return '<div class="scale"><svg viewBox="0 0 '+W+' 72" role="img" aria-label="'+T("Pain scale from 0 to 20 showing today and the estimate in two years")+'">'+s+'</svg></div>';
 }
 $("mGo").onclick=function(){
@@ -110,9 +110,9 @@ $("mGo").onclick=function(){
    +scaleSvg(x.pain,pr,lo,hi)
    +'<div class="box" style="margin:0 0 12px;padding:12px 14px">'+T("In testing, 8 in 10 people with an estimate like this had a real score between <b>{0}</b> and <b>{1}</b>.",nf(lo),nf(hi))+'</div>'
    +'<div class="small" style="margin-bottom:4px">'+T("What moved your estimate, compared with an average person in the data ({0}). Right means higher pain, left means lower.",nf(avg))+'</div>'
-   +fac.map(function(f){var w=Math.max(2,60*Math.abs(f[1])/mx);return '<div class="fbar"><span style="width:118px">'+f[0]+'</span><div style="width:60px;display:flex;justify-content:flex-end">'+(f[1]<0?'<div style="width:'+w+'px;height:10px;border-radius:5px;background:var(--acc)"></div>':'')+'</div><div style="width:1px;height:14px;background:#999"></div><div style="width:60px">'+(f[1]>0?'<div style="width:'+w+'px;height:10px;border-radius:5px;background:var(--warn)"></div>':'')+'</div><span style="width:44px;text-align:right">'+(f[1]>0?'+':'')+(LANG()==="fr"?f[1].toFixed(2).replace(".",","):f[1].toFixed(2))+'</span></div>';}).join("");
+   +fac.map(function(f){var w=Math.max(2,60*Math.abs(f[1])/mx);return '<div class="fbar"><span style="width:118px">'+f[0]+'</span><div style="width:60px;display:flex;justify-content:flex-end">'+(f[1]<0?'<div style="width:'+w+'px;height:10px;border-radius:5px;background:var(--acc)"></div>':'')+'</div><div style="width:1px;height:14px;background:var(--mut)"></div><div style="width:60px">'+(f[1]>0?'<div style="width:'+w+'px;height:10px;border-radius:5px;background:var(--warn)"></div>':'')+'</div><span style="width:44px;text-align:right">'+(f[1]>0?'+':'')+(LANG()==="fr"?f[1].toFixed(2).replace(".",","):f[1].toFixed(2))+'</span></div>';}).join("");
   $("mOut").innerHTML+='<p class="small" style="margin:10px 0 0">'+(M.n?T("Model loaded from: model.json (trained on {0} people).",M.n):T("Model loaded from: built-in copy."))+'</p>';
-  window.__model={pred:pr,lo:lo,hi:hi,src:M.src};PREDICTED=true;
+  window.__model={pred:pr,lo:lo,hi:hi,src:M.src,pain:x.pain};PREDICTED=true;document.dispatchEvent(new Event("predicted"));
 };
 var PREDICTED=false;
 
@@ -127,7 +127,8 @@ function show(){
   if(ORDER.indexOf(k)<0){var el=$(h),p=el&&el.closest(".page");k=p?p.id.replace("page-",""):"home";}
   ORDER.forEach(function(x){$("page-"+x).classList.toggle("on",x===k);});
   document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+k);});
-  if(k!==h&&$(h))$(h).scrollIntoView();else window.scrollTo(0,0);
+  if(k!==h&&$(h))$(h).scrollIntoView();else window.scrollTo({top:0,behavior:'instant'});
+  document.body.dataset.page=k;document.dispatchEvent(new CustomEvent("pagechange",{detail:k}));
   document.title=(k==="home"?"":T(NAMES[k])+" | ")+"Move the Knee";
 }
 window.addEventListener("hashchange",show);show();

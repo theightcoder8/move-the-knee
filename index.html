@@ -1,38 +1,35 @@
 <!DOCTYPE html>
-
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<html lang="en"><head><meta charset="utf-8">
 <title>Move the Knee</title>
-<meta content="Educational guide to exercise for people with knee osteoarthritis, with a pain prediction model trained on the Osteoarthritis Initiative." name="description"/>
-<link href="style.css" rel="stylesheet"/>
-</head>
-<body>
+<meta name="description" content="Educational guide to exercise for people with knee osteoarthritis, with a 3D knee and a pain prediction model trained on the Osteoarthritis Initiative.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="theme.css"></head>
+<body data-page="home">
+<canvas id="gl" aria-hidden="true"></canvas><div class="vig"></div><div id="tags" aria-hidden="true"></div>
 <header><div class="hwrap">
 <a class="logo" href="#home">Move <span>the Knee</span></a>
 <nav><a data-i18n="s1" href="#home">Home</a><a data-i18n="s2" href="#learn">Learn</a><a data-i18n="s3" href="#plan">Your plan</a><a data-i18n="s4" href="#week">Your week</a><a data-i18n="s5" href="#predict">Predict</a><a data-i18n="s6" href="#about">About</a></nav>
-<button class="lang" id="langBtn" type="button" aria-label="Changer de langue / Change language">FR</button>
+<button aria-label="Changer de langue / Change language" class="lang" id="langBtn" type="button">FR</button>
 </div></header>
-<div class="note" data-i18n="s7"><b>Not a diagnostic tool.</b> For people whose knee osteoarthritis has already been diagnosed. It does not replace a doctor or physiotherapist.</div>
 <main>
 <!-- HOME -->
 <div class="page" id="page-home">
-<h1 data-i18n="s8">Living with knee osteoarthritis? Exercise can help.</h1>
-<p class="lead" data-i18n="s9">Move the Knee explains what knee osteoarthritis is, why exercise is recommended, and how to get started safely. It also has a tool that estimates how your knee pain may change over two years, based on real research data.</p>
-<div class="choices">
-<a class="choice" href="#learn"><b data-i18n="s10">Learn</b><span data-i18n="s11">Nine short topics: what knee osteoarthritis is, why it hurts, and how exercise helps.</span></a>
-<a class="choice" href="#plan"><b data-i18n="s12">Your plan</b><span data-i18n="s13">Answer a few questions and get a starting level with five exercises.</span></a>
-<a class="choice" href="#week"><b data-i18n="s14">Your week</b><span data-i18n="s15">Put strength, walking and rest days into a weekly calendar.</span></a>
-<a class="choice" href="#predict"><b data-i18n="s16">Predict</b><span data-i18n="s17">Estimate your knee pain in two years with a model trained on 2,378 people.</span></a>
+<section class="shot"><div><h1 data-i18n="s8">Living with knee osteoarthritis? Exercise can help.</h1><p data-i18n="i1">Scroll to travel inside the knee. Drag to turn it.</p></div></section>
+<section class="shot right"><div><h2 data-i18n="a2">Muscle</h2><p data-i18n="a3">Weaker muscles around the knee are one of several things behind the pain. That is why a good programme strengthens the thigh and hip, on two or more days a week.</p></div></section>
+<section class="shot"><div><h2 data-i18n="i2">Made to bend</h2><p data-i18n="i3">Two long bones, a kneecap, and smooth cartilage where they meet. Ligaments hold them together while the joint moves.</p></div></section>
+<section class="shot in"><div><h2 data-i18n="i4">You are inside the joint</h2><p data-i18n="i5">Above you, the thigh bone. Below, the shin bone. The pale layer on both is cartilage. Osteoarthritis affects all of this: cartilage, bone, the lining of the joint and the muscles around it.</p></div></section>
+<section class="shot right"><div><h2 data-i18n="i6">What an X‑ray sees</h2><p data-i18n="i7">Mostly bone. The X-ray and the pain often do not match, so the X-ray alone does not decide what you can do.</p></div></section>
+<section class="list">
+<a href="#learn"><b data-i18n="s10">Learn</b><span data-i18n="s11">Nine short topics: what knee osteoarthritis is, why it hurts, and how exercise helps.</span></a>
+<a href="#plan"><b data-i18n="s12">Your plan</b><span data-i18n="s13">Answer a few questions and get a starting level with five exercises.</span></a>
+<a href="#week"><b data-i18n="s14">Your week</b><span data-i18n="s15">Put strength, walking and rest days into a weekly calendar.</span></a>
+<a href="#predict"><b data-i18n="s16">Predict</b><span data-i18n="s17">Estimate your knee pain in two years with a model trained on 2,378 people.</span></a></section>
+<section class="first"><h3 data-i18n="s18">Before you start</h3><p data-i18n="s19">This site is for education. Talk to your doctor or physiotherapist before starting a new exercise programme, especially if your pain is severe or getting worse.</p></section>
 </div>
-<div class="box">
-<h3 data-i18n="s18" style="margin-top:0">Before you start</h3>
-<p data-i18n="s19" style="margin:0">This site is for education. Talk to your doctor or physiotherapist before starting a new exercise programme, especially if your pain is severe or getting worse.</p>
-</div>
-</div>
+
 <!-- LEARN -->
-<div class="page" id="page-learn">
+<div class="page inner" id="page-learn">
 <h1 data-i18n="s20">Learn about knee osteoarthritis</h1>
 <p class="lead" data-i18n="s21">There is a lot of old advice about knees and exercise. Read these topics before you start your plan. Each one takes a minute or two.</p>
 <ol class="toc">
@@ -87,7 +84,7 @@
 <ul><li data-i18n="s63"><b>Mild pain</b> that settles by the next morning: you can keep going, and add a little next time.</li>
 <li data-i18n="s64"><b>Pain that is still worse the next morning</b>: keep the same amount next time.</li>
 <li data-i18n="s65"><b>Strong pain, or new swelling</b>: do less next time, and tell your physiotherapist if it keeps happening.</li></ul>
-<div class="warnbox"><b>Stop and see a doctor</b> if your knee becomes hot, red and very swollen, if it locks and cannot straighten, if it swells suddenly after a fall or twist, if your calf is painful, swollen and warm, or if you have night pain with weight loss or feel unwell.</div>
+<div class="warnbox" data-i18n="w1"><b>Stop and see a doctor</b> if your knee becomes hot, red and very swollen, if it locks and cannot straighten, if it swells suddenly after a fall or twist, if your calf is painful, swollen and warm, or if you have night pain with weight loss or feel unwell.</div>
 <p class="small" data-i18n="s66">This rule of thumb is general guidance written for this project and has not yet been checked against a specific guideline. Your physiotherapist can adapt it to you.</p>
 </section>
 <section class="topic" id="t8"><h2 data-i18n="s67">8. Other ways to manage pain</h2>
@@ -108,7 +105,7 @@
 </section>
 </div>
 <!-- PLAN -->
-<div class="page" id="page-plan">
+<div class="page inner" id="page-plan">
 <h1 data-i18n="s79">Your knee and your plan</h1>
 <p class="lead" data-i18n="s80">Answer seven questions about your knee. Your answers choose a starting level, shown below. This is not a test for osteoarthritis.</p>
 <div class="box">
@@ -122,7 +119,7 @@
 <div class="q"><label data-i18n="s96" for="weeks">Weeks of regular knee exercise so far</label><select id="weeks"><option data-i18n="s97" value="0">None yet</option><option data-i18n="s98" value="2">1 to 2 weeks</option><option data-i18n="s99" value="4">3 to 5 weeks</option><option data-i18n="s100" value="8">6 weeks or more</option></select></div>
 </div>
 <div class="flags" style="margin-top:18px">
-<div class="small">Warning signs. Tick any that apply.</div>
+<div class="small" data-i18n="w2">Warning signs. Tick any that apply.</div>
 <label><input class="fl" type="checkbox" value="A hot, red, very swollen knee, with or without fever"/> <span data-i18n="s101">A hot, red, very swollen knee, with or without fever</span></label>
 <label><input class="fl" type="checkbox" value="The knee locks and cannot straighten"/> <span data-i18n="s102">The knee locks and cannot straighten</span></label>
 <label><input class="fl" type="checkbox" value="Sudden large swelling after a fall or twist"/> <span data-i18n="s103">Sudden large swelling after a fall or twist</span></label>
@@ -136,14 +133,14 @@
 <div id="planOut"><p class="small" data-i18n="s108">Answer the questions above and press "Make my plan".</p></div>
 </div>
 <!-- WEEK -->
-<div class="page" id="page-week">
+<div class="page inner" id="page-week">
 <h1 data-i18n="s109">Your week</h1>
 <p class="lead" data-i18n="s110">Click a slot to add a strength session, a 30-minute walk or ride, or rest. Click again to change it. The total updates as you go.</p>
 <div class="box"><div class="week" id="weekGrid"></div><div id="weekSum" style="margin-top:14px"></div></div>
 <p class="small" data-i18n="s111">Strength counted as 20 minutes. Target: 150 minutes of moderate activity a week (WHO), with strength on 2 to 3 non-consecutive days.</p>
 </div>
 <!-- PREDICT -->
-<div class="page" id="page-predict">
+<div class="page inner" id="page-predict">
 <h1 data-i18n="s112">Predict your knee pain in two years</h1>
 <p class="lead" data-i18n="s113">Enter six things about yourself. A computer model that learned from 2,378 real people with knee osteoarthritis estimates how much your knee may hurt in two years, on a scale from 0 (no pain) to 20 (worst pain).</p>
 <div class="pgrid">
@@ -161,7 +158,7 @@
 </div>
 <div class="out" id="mOut"><p class="small" data-i18n="s124">Press "Predict" to see the estimate.</p></div>
 </div>
-<div class="warnbox"><b>This is not a diagnosis.</b> It describes what happened on average to people with a similar profile in a research study. It cannot say what will happen to one person, and it must not be used to decide on treatment without a clinician.</div>
+<div class="warnbox" data-i18n="w3"><b>This is not a diagnosis.</b> It describes what happened on average to people with a similar profile in a research study. It cannot say what will happen to one person, and it must not be used to decide on treatment without a clinician.</div>
 <h2 data-i18n="s125">How the model was built</h2>
 <p data-i18n="s126"><b>Data.</b> The Osteoarthritis Initiative is a US study of 4,796 adults aged 45 to 79, followed for several years. We kept the 2,679 people with knee osteoarthritis on X-ray, and used one knee per person. 2,378 of them had every input and their pain score two years later.</p>
 <p data-i18n="s127"><b>Model.</b> Linear regression: one formula that adds up the six inputs, each with its own weight. It learns from each person's first visit what their pain was two years later.</p>
@@ -177,14 +174,14 @@
 <p data-i18n="s138"><b>Is it equally accurate for everyone?</b> No. The error is about 1.5 points for people with little pain today (0 to 4) but 2.8 points for 5 to 9 and 3.4 points for 10 or more. It is also a little larger for women (2.07) than men (1.86), and for higher BMI. So the estimate is least precise for the people with the most pain.</p>
 <p data-i18n="s139"><b>Are the estimates too high or too low?</b> Neither, on average. When people are grouped by their estimate, the average real pain in each group is close to the average estimate.</p>
 <div class="figs">
-<figure><img alt="Average error of four methods: guessing the average 2.79 points, pain today only 2.01, all six inputs 1.98 with linear regression and with random forest." data-i18n-alt="alt1" src="model_comparison.png"/><figcaption data-i18n="s140">Average error of each method on people the model never saw. Lower is better.</figcaption></figure>
-<figure><img alt="Mean predicted pain against mean real pain in ten groups; the points lie close to the line of perfect match." data-i18n-alt="alt2" src="calibration.png"/><figcaption data-i18n="s141">People grouped into tenths by their estimate. Points on the dashed line mean the estimate matched reality on average.</figcaption></figure>
-<figure><img alt="Average error by sex, age, pain today and BMI; the error is largest for people with pain today of 10 or more, at 3.37 points." data-i18n-alt="alt3" src="error_by_group.png"/><figcaption data-i18n="s142">Average error by group. The red line is the error for everyone (1.98).</figcaption></figure>
+<figure><div aria-label="Average error of four methods: guessing the average 2.79 points, pain today only 2.01, all six inputs 1.98 with linear regression and with random forest." id="ch1" role="img"></div><figcaption data-i18n="s140">Average error of each method on people the model never saw. Lower is better.</figcaption></figure>
+<figure><div aria-label="Mean predicted pain against mean real pain in ten groups; the points lie close to the line of perfect match." id="ch2" role="img"></div><figcaption data-i18n="s141">People grouped into tenths by their estimate. Points on the dashed line mean the estimate matched reality on average.</figcaption></figure>
+<figure><div aria-label="Average error by sex, age, pain today and BMI; the error is largest for people with pain today of 10 or more, at 3.37 points." id="ch3" role="img"></div><figcaption data-i18n="s142">Average error by group. The red line is the error for everyone (1.98).</figcaption></figure>
 </div>
 <p data-i18n="s143"><b>What it learned.</b> Today's pain carries almost all of the prediction. The activity score barely changed it. That does not mean exercise does not help: trials show that it does (see <a href="#t4">Exercise as treatment</a>). It means one activity questionnaire, in people who were not given a programme, says little about their future pain once today's pain is known.</p>
 </div>
 <!-- ABOUT -->
-<div class="page" id="page-about">
+<div class="page inner" id="page-about">
 <h1 data-i18n="s144">About this site</h1>
 <p class="lead" data-i18n="s145">A student project for the module "AI in Medicine, Physical Activity, Exercise and Health", M1 PAEH, Université Paris-Saclay.</p>
 <h2 data-i18n="s146">What it can and cannot do</h2>
@@ -195,7 +192,7 @@
 <li data-i18n="s150">Nothing you type leaves your browser.</li>
 </ul>
 <h2 data-i18n="s151">How AI was used</h2>
-<p data-i18n="s152">The prediction model is machine learning (linear regression) trained on the Osteoarthritis Initiative. It runs in your browser as a formula, and no participant data is stored on the site. AI tools used to build the site: Claude Opus 5.5, Claude Fable 5.2.</p>
+<p data-i18n="s152">The prediction model is machine learning (linear regression) trained on the Osteoarthritis Initiative. It runs in your browser as a formula, and no participant data is stored on the site. AI tools used to build the site: Claude Opus 5.5, Claude Opus 5.6, Claude Fable 5.2.</p>
 <h2 data-i18n="s153">References</h2>
 <div class="refs">
 <p>Bannuru, R. R., Osani, M. C., Vaysbrot, E. E., Arden, N. K., Bennell, K., Bierma-Zeinstra, S. M. A., Kraus, V. B., Lohmander, L. S., Abbott, J. H., Bhandari, M., Blanco, F. J., Espinosa, R., Haugen, I. K., Lin, J., Mandl, L. A., Moilanen, E., Nakamura, N., Snyder-Mackler, L., Trojian, T., ... McAlindon, T. E. (2019). OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. <i>Osteoarthritis and Cartilage, 27</i>(11), 1578-1589. <a href="https://doi.org/10.1016/j.joca.2019.06.011">https://doi.org/10.1016/j.joca.2019.06.011</a></p>
@@ -210,8 +207,11 @@
 <p class="small">Data used in this project were obtained from the Osteoarthritis Initiative (OAI) database. The OAI is a public-private partnership comprised of five contracts (N01-AR-2-2258; N01-AR-2-2259; N01-AR-2-2260; N01-AR-2-2261; N01-AR-2-2262) funded by the National Institutes of Health, a branch of the Department of Health and Human Services, and conducted by the OAI Study Investigators. Private funding partners include Merck Research Laboratories; Novartis Pharmaceuticals Corporation, GlaxoSmithKline; and Pfizer, Inc. The results are the sole opinion of the authors and not of the NIH or the other funding partners.</p>
 </div>
 </main>
+<div class="note" data-i18n="s7"><b>Not a diagnostic tool.</b> For people whose knee osteoarthritis has already been diagnosed. It does not replace a doctor or physiotherapist.</div>
 <footer data-i18n="foot">Move the Knee. Student project, M1 PAEH, Université Paris-Saclay. For education only.</footer>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<script>if(window.self!==window.top)document.documentElement.classList.add("framed");</script>
+<script src="extra.js"></script>
+<script>(function(){var X=window.I18N_EXTRA;X.TR=Object.assign(X.TR||{},{"Men": "Hommes", "Women": "Femmes", "under 25": "moins de 25", "over 30": "plus de 30", "Average estimate": "Estimation moyenne", "Average real pain": "Douleur réelle moyenne", "empty": "vide", "Guess the average for everyone": "Donner la moyenne à tout le monde", "Pain today only": "Douleur actuelle seulement", "All six inputs, linear regression (used here)": "Les six informations, régression linéaire (utilisée ici)", "All six inputs, random forest": "Les six informations, forêt aléatoire"});})();</script>
+<script src="i18n.js"></script><script src="moves.js"></script><script src="charts.js"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/knee-meshes.js"></script><script src="app.js"></script><script src="scene.js"></script>
+</body></html>
